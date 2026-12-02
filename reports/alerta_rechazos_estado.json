@@ -1,45 +1,8 @@
 {
   "fecha": "01.12.2026",
-  "hora_corte": "18:06",
+  "hora_corte": "21:15",
   "archivo": "sap_deb.txt",
   "top_n": 5,
-  "total_centros_alertados": 3,
-  "alertas": [
-    {
-      "centro": "0374-ATE",
-      "para": "juzambrano@sigma-alimentos.com; bbracamonte@sigma-alimentos.com; hjimenezv@sigma-alimentos.com; alortega@sigma-alimentos.com",
-      "asunto": "📊 Top 3 Clientes con Rechazo [0374-ATE] (48.9 kg) – Corte 18:06 | 01.12.2026",
-      "hora_corte": "18:06",
-      "clientes_en_top": 3,
-      "total_clientes_con_rechazo": 3,
-      "kg_rechazo_top": 48.9,
-      "kg_rechazo_cd": 48.9,
-      "html_file": "alerta_rechazos_0374-ATE.html",
-      "csv_file": "alerta_rechazos_0374-ATE.csv"
-    },
-    {
-      "centro": "0754-CHANCAY",
-      "para": "juzambrano@sigma-alimentos.com; bbracamonte@sigma-alimentos.com; hjimenezv@sigma-alimentos.com; alortega@sigma-alimentos.com; mvelasquez1@sigma-alimentos.com",
-      "asunto": "📊 Top 2 Clientes con Rechazo [0754-CHANCAY] (17.1 kg) – Corte 18:06 | 01.12.2026",
-      "hora_corte": "18:06",
-      "clientes_en_top": 2,
-      "total_clientes_con_rechazo": 2,
-      "kg_rechazo_top": 17.12,
-      "kg_rechazo_cd": 17.12,
-      "html_file": "alerta_rechazos_0754-CHANCAY.html",
-      "csv_file": "alerta_rechazos_0754-CHANCAY.csv"
-    },
-    {
-      "centro": "0780-ATE2",
-      "para": "juzambrano@sigma-alimentos.com; bbracamonte@sigma-alimentos.com; hjimenezv@sigma-alimentos.com; alortega@sigma-alimentos.com; rzavaleta@sigma-alimentos.com; yventura@sigma-alimentos.com",
-      "asunto": "📊 Top 5 Clientes con Rechazo [0780-ATE2] (258.4 kg) – Corte 18:06 | 01.12.2026",
-      "hora_corte": "18:06",
-      "clientes_en_top": 5,
-      "total_clientes_con_rechazo": 42,
-      "kg_rechazo_top": 258.45,
-      "kg_rechazo_cd": 470.07,
-      "html_file": "alerta_rechazos_0780-ATE2.html",
-      "csv_file": "alerta_rechazos_0780-ATE2.csv"
-    }
-  ]
+  "total_centros_alertados": 0,
+  "alertas": []
 }
