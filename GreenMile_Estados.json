@@ -12376,7 +12376,7 @@
     "LatitudActual": -12.13387,
     "LongitudActual": -76.98873,
     "FuenteCoordenada": "PARADA",
-    "DeliveryStatusRaw": "PENDING",
+    "DeliveryStatusRaw": "IN_PROGRESS",
     "MotivoNoEntrega": "",
     "MotivoCancelacion": "",
     "GreenMileRouteKey": "CML-932",
