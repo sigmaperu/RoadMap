@@ -91,7 +91,8 @@ def compute_metrics(rows):
         if r["ped"]:
             pedidos_set.add(r["ped"])
         if r["placa"] and r["placa"] not in TRUCKS_EXCLUDED:
-            placas_set.add(r["placa"])
+            # Se cuenta (centro, placa) porque el pago es por viaje en cada CD
+            placas_set.add((r["centro"], r["placa"]))
 
     n_cli = len(clients_map)
     n_ped = len(pedidos_set)
@@ -198,6 +199,20 @@ def main():
             <td style="padding:8px 10px; border-bottom:1px solid #eceaf2; text-align:right;">{m['kg_x_placa']:,.0f} kg</td>
           </tr>
         """
+
+    # Fila de Total Región Lima
+    comp_rows_html += f"""
+      <tr style="background:#f4f3f8; font-weight:800; color:#28174E;">
+        <td style="padding:8px 10px; border-top:2px solid #28174E;">TOTAL LIMA</td>
+        <td style="padding:8px 10px; border-top:2px solid #28174E; text-align:right;">{global_m['ton']:.2f} T <span style="color:#71717a; font-weight:400; font-size:11px;">(100%)</span></td>
+        <td style="padding:8px 10px; border-top:2px solid #28174E; text-align:right;">S/ {global_m['soles']:,.0f}</td>
+        <td style="padding:8px 10px; border-top:2px solid #28174E; text-align:right;">{global_m['clientes']}</td>
+        <td style="padding:8px 10px; border-top:2px solid #28174E; text-align:right; color:#6a1b9a;">{global_m['placas']}</td>
+        <td style="padding:8px 10px; border-top:2px solid #28174E; text-align:right; color:#6a1b9a;">{global_m['drop_size']:.1f} kg</td>
+        <td style="padding:8px 10px; border-top:2px solid #28174E; text-align:right;">{global_m['cli_x_placa']:.1f}</td>
+        <td style="padding:8px 10px; border-top:2px solid #28174E; text-align:right;">{global_m['kg_x_placa']:,.0f} kg</td>
+      </tr>
+    """
 
     # Bloques visuales por cada Centro con su mapa + KPIs + PIs
     center_cards_html = ""
@@ -325,7 +340,7 @@ def main():
                   <td width="1.3%"></td>
                   <td width="24%" style="background:#faf9fc; border:1px solid #e4e4e7; border-top:3px solid #8e24aa; border-radius:8px; padding:10px;">
                     <div style="font-size:10.5px; color:#71717a; font-weight:700;">FLOTA ACTIVA</div>
-                    <div style="font-size:19px; font-weight:800; color:#6a1b9a;">{global_m['placas']} placas</div>
+                    <div style="font-size:19px; font-weight:800; color:#6a1b9a;">{global_m['placas']} viajes</div>
                     <div style="font-size:11px; color:#52525b;">Excluye FRT-001 / RES-CLI</div>
                   </td>
                 </tr>
@@ -339,12 +354,12 @@ def main():
                   </td>
                   <td width="1.2%"></td>
                   <td width="32.5%" style="background:#fff7ed; border-radius:8px; padding:8px 12px;">
-                    <span style="font-size:10.5px; color:#c2410c; font-weight:700;">CARGA PROM. / PLACA:</span>
+                    <span style="font-size:10.5px; color:#c2410c; font-weight:700;">CARGA PROM. / VIAJE:</span>
                     <b style="font-size:14px; color:#9a3412; margin-left:4px;">{global_m['kg_x_placa']:,.0f} kg</b>
                   </td>
                   <td width="1.2%"></td>
                   <td width="32.5%" style="background:#eff6ff; border-radius:8px; padding:8px 12px;">
-                    <span style="font-size:10.5px; color:#1d4ed8; font-weight:700;">PARADAS / PLACA:</span>
+                    <span style="font-size:10.5px; color:#1d4ed8; font-weight:700;">PARADAS / VIAJE:</span>
                     <b style="font-size:14px; color:#1e3a8a; margin-left:4px;">{global_m['cli_x_placa']:.1f} cli/u</b>
                   </td>
                 </tr>
