@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RoadMap Admin | Control de Acceso</title>
+  <style>
+    :root {
+      --bg: #120b24;
+      --card: #1d1238;
+      --border: rgba(255, 255, 255, 0.12);
+      --primary: #28174E;
+      --red: #c61c27;
+      --orange: #f89b22;
+      --green: #16a34a;
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at top, #28174E 0%, var(--bg) 65%);
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      color: var(--text);
+      padding: 18px;
+    }
+    .card {
+      width: 100%;
+      max-width: 440px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--orange);
+      border-radius: 18px;
+      padding: 28px 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+    .kicker { font-size: 11px; letter-spacing: 1.2px; text-transform: uppercase; color: var(--orange); font-weight: 700; }
+    h1 { margin: 6px 0 18px; font-size: 22px; font-weight: 800; }
+    label { display: block; font-size: 12px; color: var(--muted); font-weight: 600; margin: 12px 0 6px; }
+    input, textarea {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 12px;
+      color: #fff;
+      font-size: 14px;
+      outline: none;
+    }
+    input:focus, textarea:focus { border-color: var(--orange); }
+    textarea { resize: vertical; min-height: 74px; font-family: inherit; }
+    .btn {
+      width: 100%;
+      border: none;
+      border-radius: 12px;
+      padding: 13px 16px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      color: #fff;
+      margin-top: 14px;
+      transition: transform 0.1s ease, opacity 0.2s ease;
+    }
+    .btn:active { transform: scale(0.99); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-login { background: var(--red); }
+    .btn-lock { background: var(--red); }
+    .btn-unlock { background: var(--green); }
+    .btn-ghost {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 10px;
+      font-size: 12.5px;
+    }
+    .status-box {
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.04);
+    }
+    .badge {
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+    .badge-locked { background: rgba(198, 28, 39, 0.22); color: #fca5a5; border: 1px solid #c61c27; }
+    .badge-open { background: rgba(22, 163, 74, 0.22); color: #86efac; border: 1px solid #16a34a; }
+    .msg { margin-top: 12px; font-size: 12.5px; text-align: center; min-height: 18px; }
+    .msg.err { color: #fca5a5; }
+    .msg.ok { color: #86efac; }
+    .links { display: flex; gap: 10px; margin-top: 14px; }
+    .links a {
+      flex: 1;
+      text-align: center;
+      padding: 9px;
+      border-radius: 10px;
+      background: rgba(255,255,255,0.06);
+      color: #fff;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="kicker">RoadMap &bull; Panel de Control</div>
+    <h1>Administración de Acceso</h1>
+
+    <!-- PANTALLA DE LOGIN -->
+    <div id="loginView">
+      <label for="userInput">Usuario</label>
+      <input id="userInput" type="text" autocomplete="username" placeholder="Ej. mdavilab" />
+
+      <label for="passInput">Contraseña</label>
+      <input id="passInput" type="password" autocomplete="current-password" placeholder="Ingresa tu contraseña" />
+
+      <button id="loginBtn" class="btn btn-login">Ingresar</button>
+      <div id="loginMsg" class="msg"></div>
+    </div>
+
+    <!-- PANEL DE BLOQUEO -->
+    <div id="adminView" class="hidden">
+      <div class="status-box">
+        <div>
+          <div style="font-size:11px; color:var(--muted); font-weight:700;">ESTADO ACTUAL</div>
+          <div id="updatedTxt" style="font-size:12px; color:#d4d4d8; margin-top:3px;">Consultando...</div>
+        </div>
+        <span id="statusBadge" class="badge">...</span>
+      </div>
+
+      <label for="customMsg">Mensaje visible para choferes / auxiliares cuando esté bloqueado</label>
+      <textarea id="customMsg">Programación en validación operativa. Tus rutas estarán disponibles próximamente.</textarea>
+
+      <button id="toggleBtn" class="btn btn-lock">Bloquear portal ahora</button>
+      <div id="adminMsg" class="msg"></div>
+
+      <div class="links">
+        <a href="dashboard.html">Abrir Dashboard</a>
+        <a href="index.html">Abrir Inicio</a>
+      </div>
+
+      <button id="logoutBtn" class="btn btn-ghost">Cerrar sesión (desactivar Vista Coordinador)</button>
+    </div>
+  </div>
+
+  <script>
+    const FLOW_URL = "https://default3205c38a2aa046818dc061687b1d33.1b.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/21/workflows/0312b161dc20480c9bc6d9f364f7ad1c/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=yEtGu931uTnlGjF_iA67ygzO3FAZAEXFr1j91ZLXMjc";
+    const LOCK_URL = "https://sigmaperu.github.io/RoadMap/config/portal_lock.json";
+    const BYPASS_KEY = "roadmap_coord_bypass";
+
+    let creds = { user: "", pass: "" };
+    let isLocked = false;
+
+    const loginView = document.getElementById("loginView");
+    const adminView = document.getElementById("adminView");
+    const loginBtn = document.getElementById("loginBtn");
+    const loginMsg = document.getElementById("loginMsg");
+    const toggleBtn = document.getElementById("toggleBtn");
+    const adminMsg = document.getElementById("adminMsg");
+    const statusBadge = document.getElementById("statusBadge");
+    const updatedTxt = document.getElementById("updatedTxt");
+    const customMsg = document.getElementById("customMsg");
+
+    async function callFlow(payload) {
+      const res = await fetch(FLOW_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=UTF-8" },
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.ok) {
+        throw new Error(data.error || `Error HTTP ${res.status}`);
+      }
+      return data;
+    }
+
+    function updateUI(locked, msg, updated) {
+      isLocked = !!locked;
+      if (msg) customMsg.value = msg;
+      updatedTxt.textContent = updated ? `Último cambio: ${updated}` : "Sin registro";
+      if (isLocked) {
+        statusBadge.textContent = "BLOQUEADO";
+        statusBadge.className = "badge badge-locked";
+        toggleBtn.textContent = "Desbloquear todas las páginas";
+        toggleBtn.className = "btn btn-unlock";
+      } else {
+        statusBadge.textContent = "ABIERTO";
+        statusBadge.className = "badge badge-open";
+        toggleBtn.textContent = "Bloquear todas las páginas";
+        toggleBtn.className = "btn btn-lock";
+      }
+    }
+
+    async function loadCurrentStatus() {
+      try {
+        const res = await fetch(`${LOCK_URL}?t=${Date.now()}`, { cache: "no-store" });
+        if (res.ok) {
+          const cfg = await res.json();
+          updateUI(cfg.bloqueado, cfg.mensaje, cfg.actualizado);
+        }
+      } catch (e) {
+        updatedTxt.textContent = "No se pudo leer estado inicial";
+      }
+    }
+
+    loginBtn.addEventListener("click", async () => {
+      const user = document.getElementById("userInput").value.trim();
+      const pass = document.getElementById("passInput").value;
+      if (!user || !pass) {
+        loginMsg.className = "msg err";
+        loginMsg.textContent = "Ingresa usuario y contraseña.";
+        return;
+      }
+      loginBtn.disabled = true;
+      loginMsg.className = "msg";
+      loginMsg.textContent = "Validando acceso...";
+      try {
+        await callFlow({ action: "login", user, pass });
+        creds = { user, pass };
+        localStorage.setItem(BYPASS_KEY, "1");
+        loginView.classList.add("hidden");
+        adminView.classList.remove("hidden");
+        await loadCurrentStatus();
+      } catch (err) {
+        loginMsg.className = "msg err";
+        loginMsg.textContent = err.message;
+      } finally {
+        loginBtn.disabled = false;
+      }
+    });
+
+    document.getElementById("passInput").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") loginBtn.click();
+    });
+
+    toggleBtn.addEventListener("click", async () => {
+      const nextState = !isLocked;
+      const cleanMessage = customMsg.value.replace(/["\r\n]+/g, " ").trim();
+      toggleBtn.disabled = true;
+      adminMsg.className = "msg";
+      adminMsg.textContent = "Actualizando estado en GitHub...";
+      try {
+        const res = await callFlow({
+          action: "set_lock",
+          user: creds.user,
+          pass: creds.pass,
+          bloqueado: nextState,
+          mensaje: cleanMessage
+        });
+        updateUI(res.bloqueado, cleanMessage, res.actualizado);
+        adminMsg.className = "msg ok";
+        adminMsg.textContent = nextState
+          ? "Portal bloqueado. Se aplicará a toda la flota en ~45 segundos."
+          : "Portal desbloqueado. Disponible para la flota en ~45 segundos.";
+      } catch (err) {
+        adminMsg.className = "msg err";
+        adminMsg.textContent = `No se pudo actualizar: ${err.message}`;
+      } finally {
+        toggleBtn.disabled = false;
+      }
+    });
+
+    document.getElementById("logoutBtn").addEventListener("click", () => {
+      localStorage.removeItem(BYPASS_KEY);
+      creds = { user: "", pass: "" };
+      document.getElementById("passInput").value = "";
+      adminView.classList.add("hidden");
+      loginView.classList.remove("hidden");
+      loginMsg.textContent = "";
+    });
+  </script>
+</body>
+</html>
