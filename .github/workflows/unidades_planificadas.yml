@@ -1,4 +1,4 @@
-name: Generar Imágenes de Unidades Planificadas
+name: Generar Imágenes de Unidades para Discord
 
 on:
   push:
@@ -14,7 +14,7 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  build-unidades-email:
+  build-unidades-discord:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repo
@@ -31,16 +31,16 @@ jobs:
           sudo apt-get install -y -qq fonts-dejavu-core
           pip install pillow
 
-      - name: Generar imágenes por centro y HTML
-        run: python scripts/build_unidades_email.py
+      - name: Generar imágenes y payload Discord
+        run: python scripts/build_unidades_discord.py
 
       - name: Publicar archivos en /reports
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add reports/unidades_planificadas_email.html reports/unidades_estado.json reports/unidades_*.png
+          git add reports/unidades_discord_payload.json reports/unidades_estado.json reports/unidades_*.png
           if ! git diff --staged --quiet; then
-            git commit -m "chore: actualizar imágenes de unidades planificadas por centro"
+            git commit -m "chore: actualizar imágenes de unidades para Discord"
             for i in 1 2 3; do
               git pull --rebase --autostash origin main
               if git push origin main; then
