@@ -9,11 +9,10 @@
       --bg: #120b24;
       --card: #1d1238;
       --border: rgba(255, 255, 255, 0.12);
-      --primary: #28174E;
       --red: #c61c27;
       --orange: #f89b22;
       --green: #16a34a;
-      --purple-btn: #6a1b9a;
+      --discord: #5865F2;
       --text: #f4f4f5;
       --muted: #a1a1aa;
     }
@@ -71,7 +70,7 @@
     .btn:disabled { opacity: 0.55; cursor: not-allowed; }
     .btn-login, .btn-lock { background: var(--red); }
     .btn-unlock { background: var(--green); }
-    .btn-mail { background: var(--purple-btn); border: 1px solid rgba(248, 155, 34, 0.4); }
+    .btn-discord { background: var(--discord); }
     .btn-ghost {
       background: transparent;
       border: 1px solid var(--border);
@@ -127,7 +126,7 @@
     <div class="kicker">RoadMap &bull; Panel de Control</div>
     <h1>Administración</h1>
 
-    <!-- PANTALLA DE LOGIN -->
+    <!-- LOGIN -->
     <div id="loginView">
       <label for="userInput">Usuario</label>
       <input id="userInput" type="text" autocomplete="username" placeholder="Ej. mdavilab" />
@@ -156,17 +155,14 @@
       <button id="toggleBtn" class="btn btn-lock">Bloquear portal ahora</button>
       <div id="adminMsg" class="msg"></div>
 
-      <!-- 2. ENVÍO MANUAL DE UNIDADES PLANIFICADAS -->
+      <!-- 2. ENVÍO MANUAL A DISCORD -->
       <div class="section-box">
-        <h2>Correo de Unidades Planificadas</h2>
+        <h2>Unidades Planificadas por Centro</h2>
         <div id="unitsMeta" class="meta-txt">Verificando imágenes generadas...</div>
         <div id="unitsPreviewLinks" class="links"></div>
 
-        <label for="unitsToInput">Destinatario(s) (separados por ";")</label>
-        <input id="unitsToInput" type="text" value="mdavilab@sigma-alimentos.com" />
-
-        <button id="sendUnitsBtn" class="btn btn-mail">Enviar reporte de unidades por correo</button>
-        <div id="unitsMsg" class="msg"></div>
+        <button id="sendDiscordBtn" class="btn btn-discord">Enviar 3 imágenes a Discord</button>
+        <div id="discordMsg" class="msg"></div>
       </div>
 
       <!-- 3. ACCESOS Y CIERRE -->
@@ -181,7 +177,7 @@
   </div>
 
   <script>
-    const FLOW_URL = "https://default3205c38a2aa046818dc061687b1d33.1b.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/21/workflows/0312b161dc20480c9bc6d9f364f7ad1c/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=yEtGu931uTnlGjF_iA67ygzO3FAZAEXFr1j91ZLXMjc";
+    const FLOW_URL = "https://default3205c38a2aa046818dc061687b1d33.1b.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/21/workflows/0312b161dc20480c9bc6d9f364f7ad1c/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=yEtGu931uTnlGjF_iA67ygzO3FAZAEXFr1j91ZLXMjcE";
     const BASE_URL = "https://sigmaperu.github.io/RoadMap";
     const LOCK_URL = `${BASE_URL}/config/portal_lock.json`;
     const UNITS_STATE_URL = `${BASE_URL}/reports/unidades_estado.json`;
@@ -189,7 +185,6 @@
 
     let creds = { user: "", pass: "" };
     let isLocked = false;
-    let unitsFecha = "";
 
     const loginView = document.getElementById("loginView");
     const adminView = document.getElementById("adminView");
@@ -203,9 +198,8 @@
 
     const unitsMeta = document.getElementById("unitsMeta");
     const unitsPreviewLinks = document.getElementById("unitsPreviewLinks");
-    const unitsToInput = document.getElementById("unitsToInput");
-    const sendUnitsBtn = document.getElementById("sendUnitsBtn");
-    const unitsMsg = document.getElementById("unitsMsg");
+    const sendDiscordBtn = document.getElementById("sendDiscordBtn");
+    const discordMsg = document.getElementById("discordMsg");
 
     async function callFlow(payload) {
       const res = await fetch(FLOW_URL, {
@@ -254,7 +248,6 @@
         const res = await fetch(`${UNITS_STATE_URL}?t=${Date.now()}`, { cache: "no-store" });
         if (!res.ok) throw new Error();
         const st = await res.json();
-        unitsFecha = st.fecha || "";
         unitsMeta.innerHTML = `Listo: <b>${st.fecha}</b> &bull; <b>${st.total_unidades}</b> viajes &bull; Act: ${st.actualizado}`;
         unitsPreviewLinks.innerHTML = (st.centros || [])
           .map(c => `<a href="${BASE_URL}/reports/${c.img_file}?v=${st.version}" target="_blank" rel="noopener">Ver ${c.centro.split("-").pop()} (${c.unidades})</a>`)
@@ -322,31 +315,23 @@
       }
     });
 
-    sendUnitsBtn.addEventListener("click", async () => {
-      const to = unitsToInput.value.trim();
-      if (!to) {
-        unitsMsg.className = "msg err";
-        unitsMsg.textContent = "Ingresa al menos un correo destinatario.";
-        return;
-      }
-      sendUnitsBtn.disabled = true;
-      unitsMsg.className = "msg";
-      unitsMsg.textContent = "Enviando correo vía Outlook...";
+    sendDiscordBtn.addEventListener("click", async () => {
+      sendDiscordBtn.disabled = true;
+      discordMsg.className = "msg";
+      discordMsg.textContent = "Enviando imágenes a Discord...";
       try {
-        const res = await callFlow({
-          action: "send_units",
+        await callFlow({
+          action: "send_discord",
           user: creds.user,
-          pass: creds.pass,
-          to,
-          fecha: unitsFecha
+          pass: creds.pass
         });
-        unitsMsg.className = "msg ok";
-        unitsMsg.textContent = `Correo enviado correctamente a: ${res.sent_to}`;
+        discordMsg.className = "msg ok";
+        discordMsg.textContent = "Enviado a tu canal de Discord.";
       } catch (err) {
-        unitsMsg.className = "msg err";
-        unitsMsg.textContent = `Error al enviar: ${err.message}`;
+        discordMsg.className = "msg err";
+        discordMsg.textContent = `Error al enviar: ${err.message}`;
       } finally {
-        sendUnitsBtn.disabled = false;
+        sendDiscordBtn.disabled = false;
       }
     });
 
@@ -357,7 +342,7 @@
       adminView.classList.add("hidden");
       loginView.classList.remove("hidden");
       loginMsg.textContent = "";
-      unitsMsg.textContent = "";
+      discordMsg.textContent = "";
     });
   </script>
 </body>
