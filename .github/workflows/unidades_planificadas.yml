@@ -1,0 +1,52 @@
+name: Generar Imágenes de Unidades Planificadas
+
+on:
+  push:
+    paths:
+      - 'RoadMap.csv'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: roadmap-main-push
+  cancel-in-progress: false
+
+jobs:
+  build-unidades-email:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Instalar Pillow y fuentes
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq fonts-dejavu-core
+          pip install pillow
+
+      - name: Generar imágenes por centro y HTML
+        run: python scripts/build_unidades_email.py
+
+      - name: Publicar archivos en /reports
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add reports/unidades_planificadas_email.html reports/unidades_estado.json reports/unidades_*.png
+          if ! git diff --staged --quiet; then
+            git commit -m "chore: actualizar imágenes de unidades planificadas por centro"
+            for i in 1 2 3; do
+              git pull --rebase --autostash origin main
+              if git push origin main; then
+                exit 0
+              fi
+              sleep 3
+            done
+            exit 1
+          fi
