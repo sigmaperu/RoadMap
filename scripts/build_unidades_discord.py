@@ -12,10 +12,15 @@ OUT_DIR = "reports"
 PAGES_BASE_URL = "https://sigmaperu.github.io/RoadMap"
 
 CENTERS_ORDER = ["0374-ATE", "0780-ATE2", "0754-CHANCAY"]
+CENTER_EMBED_COLORS = {
+    "0374-ATE": 2627406,      # #28174E
+    "0780-ATE2": 6953882,     # #6a1b9a
+    "0754-CHANCAY": 16292642, # #f89b22
+}
 TRUCKS_EXCLUDED = {"FRT-001", "RES-CLI"}
 LIMA_TZ = timezone(timedelta(hours=-5))
 
-# Colores corporativos
+# Paleta visual de las tarjetas PNG
 C_BG = "#f4f3f8"
 C_WHITE = "#ffffff"
 C_PURPLE = "#28174E"
@@ -264,7 +269,7 @@ def render_center_image(centro, units, fecha_op, out_path):
     hora_gen = datetime.now(LIMA_TZ).strftime("%H:%M")
     draw.text(
         (inner_x0, fy),
-        f"Excluye FRT-001 y RES-CLI  •  Ordenado por Kg Planificados (desc.)  •  Actualizado: {hora_gen} hrs",
+        f"Excluye FRT-001 y RES-CLI  •  Ordenado por Kg Planificados (desc.)  •  Generado: {hora_gen} hrs",
         font=f_foot,
         fill=C_MUTED,
     )
@@ -272,123 +277,78 @@ def render_center_image(centro, units, fecha_op, out_path):
     img.save(out_path, format="PNG", optimize=True)
 
 
-def build_email_html(fecha_op, centers_summary, version_tag):
+def main():
+    os.makedirs(OUT_DIR, exist_ok=True)
+    fecha_op, by_center = load_units_by_center(CSV_PATH)
+    now_lima = datetime.now(LIMA_TZ)
+    version_tag = now_lima.strftime("%Y%m%d%H%M%S")
+
+    ordered_centers = list(CENTERS_ORDER) + [c for c in sorted(by_center.keys()) if c not in CENTERS_ORDER]
+
+    centers_summary = []
+    embeds = []
+
+    for cd in ordered_centers:
+        units = by_center.get(cd, [])
+        img_file = f"unidades_{cd}.png"
+        render_center_image(cd, units, fecha_op, os.path.join(OUT_DIR, img_file))
+
+        n_u = len(units)
+        n_cli = sum(u["clientes"] for u in units)
+        kg = sum(u["kg"] for u in units)
+        soles = sum(u["soles"] for u in units)
+
+        centers_summary.append({
+            "centro": cd,
+            "img_file": img_file,
+            "unidades": n_u,
+            "clientes": n_cli,
+            "kg": round(kg, 2),
+            "soles": round(soles, 2),
+        })
+
+        embeds.append({
+            "title": f"📍 Centro {cd}",
+            "description": f"**{n_u} unidades** • **{n_cli:,} clientes** • **{kg:,.1f} kg** • **S/ {soles:,.0f}**",
+            "color": CENTER_EMBED_COLORS.get(cd, 2627406),
+            "image": {
+                "url": f"{PAGES_BASE_URL}/reports/{img_file}?v={version_tag}"
+            },
+            "footer": {
+                "text": f"RoadMap Lima • Fecha operativa: {fecha_op}"
+            }
+        })
+
     tot_u = sum(c["unidades"] for c in centers_summary)
     tot_cli = sum(c["clientes"] for c in centers_summary)
     tot_kg = sum(c["kg"] for c in centers_summary)
     tot_soles = sum(c["soles"] for c in centers_summary)
 
-    cards_html = ""
-    for c in centers_summary:
-        img_url = f"{PAGES_BASE_URL}/reports/{c['img_file']}?v={version_tag}"
-        cards_html += f"""
-          <tr>
-            <td style="padding:10px 20px 6px;">
-              <div style="font-size:13px; font-weight:800; color:#28174E; margin-bottom:6px; border-left:4px solid #f89b22; padding-left:8px;">
-                Detalle de Unidades &ndash; {c['centro']} ({c['unidades']} placas &bull; {c['kg']:,.1f} kg &bull; S/ {c['soles']:,.0f})
-              </div>
-              <img src="{img_url}" width="760" alt="Unidades planificadas {c['centro']}" style="display:block; width:100%; border-radius:10px; border:1px solid #e4e4e7;" />
-            </td>
-          </tr>
-        """
-
-    return f"""<!DOCTYPE html>
-<html lang="es">
-<head><meta charset="UTF-8"></head>
-<body style="margin:0; padding:0; background-color:#f4f3f8; font-family:'Segoe UI', Arial, sans-serif; color:#18181b;">
-  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color:#f4f3f8; padding:20px 0;">
-    <tr>
-      <td align="center">
-        <table role="presentation" width="800" cellpadding="0" cellspacing="0" style="background-color:#ffffff; border-radius:12px; overflow:hidden; border:1px solid #e4e4e7;">
-          <tr>
-            <td style="background-color:#28174E; padding:20px 24px; color:#ffffff;">
-              <div style="font-size:11px; letter-spacing:1px; text-transform:uppercase; color:#f89b22; font-weight:700;">RoadMap &bull; Programación de Flota</div>
-              <h1 style="margin:4px 0 2px; font-size:21px; color:#ffffff;">Detalle de Unidades Planificadas por Centro</h1>
-              <div style="font-size:12px; color:#d4d4d8;">Fecha operativa: <b>{fecha_op}</b> &bull; Región Lima (Excluye FRT-001 / RES-CLI)</div>
-            </td>
-          </tr>
-
-          <tr>
-            <td style="padding:16px 20px 8px;">
-              <table width="100%" cellpadding="0" cellspacing="0">
-                <tr>
-                  <td width="24%" style="background:#faf9fc; border:1px solid #e4e4e7; border-top:3px solid #28174E; border-radius:8px; padding:10px;">
-                    <div style="font-size:10px; color:#71717a; font-weight:700;">TOTAL UNIDADES</div>
-                    <div style="font-size:18px; font-weight:800; color:#28174E;">{tot_u} viajes</div>
-                  </td>
-                  <td width="1.3%"></td>
-                  <td width="24%" style="background:#faf9fc; border:1px solid #e4e4e7; border-top:3px solid #1d4ed8; border-radius:8px; padding:10px;">
-                    <div style="font-size:10px; color:#71717a; font-weight:700;">TOTAL CLIENTES</div>
-                    <div style="font-size:18px; font-weight:800; color:#1d4ed8;">{tot_cli:,}</div>
-                  </td>
-                  <td width="1.3%"></td>
-                  <td width="24%" style="background:#faf9fc; border:1px solid #e4e4e7; border-top:3px solid #6a1b9a; border-radius:8px; padding:10px;">
-                    <div style="font-size:10px; color:#71717a; font-weight:700;">KG PLANIFICADOS</div>
-                    <div style="font-size:18px; font-weight:800; color:#6a1b9a;">{tot_kg:,.1f} kg</div>
-                  </td>
-                  <td width="1.3%"></td>
-                  <td width="24%" style="background:#faf9fc; border:1px solid #e4e4e7; border-top:3px solid #c61c27; border-radius:8px; padding:10px;">
-                    <div style="font-size:10px; color:#71717a; font-weight:700;">SOLES PLANIFICADOS</div>
-                    <div style="font-size:18px; font-weight:800; color:#c61c27;">S/ {tot_soles:,.0f}</div>
-                  </td>
-                </tr>
-              </table>
-            </td>
-          </tr>
-
-          {cards_html}
-
-          <tr>
-            <td style="background:#faf9fc; padding:14px 20px; border-top:1px solid #e4e4e7; font-size:11px; color:#71717a; text-align:center;">
-              Enviado desde <b>RoadMap Admin</b> &bull; Una imagen consolidada por Centro de Distribución.
-            </td>
-          </tr>
-        </table>
-      </td>
-    </tr>
-  </table>
-</body>
-</html>
-"""
-
-
-def main():
-    os.makedirs(OUT_DIR, exist_ok=True)
-    fecha_op, by_center = load_units_by_center(CSV_PATH)
-    now_lima = datetime.now(LIMA_TZ)
-    version_tag = now_lima.strftime("%Y%m%d%H%M")
-
-    ordered_centers = list(CENTERS_ORDER) + [c for c in sorted(by_center.keys()) if c not in CENTERS_ORDER]
-
-    centers_summary = []
-    for cd in ordered_centers:
-        units = by_center.get(cd, [])
-        img_file = f"unidades_{cd}.png"
-        render_center_image(cd, units, fecha_op, os.path.join(OUT_DIR, img_file))
-        centers_summary.append({
-            "centro": cd,
-            "img_file": img_file,
-            "unidades": len(units),
-            "clientes": sum(u["clientes"] for u in units),
-            "kg": round(sum(u["kg"] for u in units), 2),
-            "soles": round(sum(u["soles"] for u in units), 2),
-        })
-
-    html = build_email_html(fecha_op, centers_summary, version_tag)
-    with open(os.path.join(OUT_DIR, "unidades_planificadas_email.html"), "w", encoding="utf-8") as f:
-        f.write(html)
+    discord_payload = {
+        "username": "RoadMap Bot",
+        "content": (
+            f"🚛 **Unidades Planificadas por Centro – Región Lima** (`{fecha_op}`)\n"
+            f"Consolidado: **{tot_u} viajes** • **{tot_cli:,} clientes** • **{tot_kg:,.1f} kg** • **S/ {tot_soles:,.0f}**"
+        ),
+        "embeds": embeds,
+    }
+    with open(os.path.join(OUT_DIR, "unidades_discord_payload.json"), "w", encoding="utf-8") as f:
+        json.dump(discord_payload, f, ensure_ascii=False, indent=2)
 
     estado = {
         "fecha": fecha_op,
         "actualizado": now_lima.strftime("%d/%m/%Y %H:%M"),
         "version": version_tag,
-        "total_unidades": sum(c["unidades"] for c in centers_summary),
-        "centros": [{"centro": c["centro"], "img_file": c["img_file"], "unidades": c["unidades"]} for c in centers_summary],
+        "total_unidades": tot_u,
+        "centros": [
+            {"centro": c["centro"], "img_file": c["img_file"], "unidades": c["unidades"]}
+            for c in centers_summary
+        ],
     }
     with open(os.path.join(OUT_DIR, "unidades_estado.json"), "w", encoding="utf-8") as f:
         json.dump(estado, f, ensure_ascii=False, indent=2)
 
-    print(f"OK: Listo para envío manual ({fecha_op}, {estado['total_unidades']} viajes).")
+    print(f"OK: Imágenes y payload Discord listos ({fecha_op}, {tot_u} viajes).")
 
 
 if __name__ == "__main__":
