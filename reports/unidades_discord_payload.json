@@ -1,0 +1,39 @@
+{
+  "username": "RoadMap Bot",
+  "content": "🚛 **Unidades Planificadas por Centro – Región Lima** (`8/12/2026`)\nConsolidado: **51 viajes** • **1,085 clientes** • **79,674.1 kg** • **S/ 2,093,468**",
+  "embeds": [
+    {
+      "title": "📍 Centro 0374-ATE",
+      "description": "**7 unidades** • **11 clientes** • **38,059.3 kg** • **S/ 1,046,404**",
+      "color": 2627406,
+      "image": {
+        "url": "https://sigmaperu.github.io/RoadMap/reports/unidades_0374-ATE.png?v=20261208123610"
+      },
+      "footer": {
+        "text": "RoadMap Lima • Fecha operativa: 8/12/2026"
+      }
+    },
+    {
+      "title": "📍 Centro 0780-ATE2",
+      "description": "**39 unidades** • **1,008 clientes** • **30,282.6 kg** • **S/ 717,206**",
+      "color": 6953882,
+      "image": {
+        "url": "https://sigmaperu.github.io/RoadMap/reports/unidades_0780-ATE2.png?v=20261208123610"
+      },
+      "footer": {
+        "text": "RoadMap Lima • Fecha operativa: 8/12/2026"
+      }
+    },
+    {
+      "title": "📍 Centro 0754-CHANCAY",
+      "description": "**5 unidades** • **66 clientes** • **11,332.2 kg** • **S/ 329,857**",
+      "color": 16292642,
+      "image": {
+        "url": "https://sigmaperu.github.io/RoadMap/reports/unidades_0754-CHANCAY.png?v=20261208123610"
+      },
+      "footer": {
+        "text": "RoadMap Lima • Fecha operativa: 8/12/2026"
+      }
+    }
+  ]
+}
