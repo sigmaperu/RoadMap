@@ -13,6 +13,7 @@
       --red: #c61c27;
       --orange: #f89b22;
       --green: #16a34a;
+      --purple-btn: #6a1b9a;
       --text: #f4f4f5;
       --muted: #a1a1aa;
     }
@@ -30,7 +31,7 @@
     }
     .card {
       width: 100%;
-      max-width: 440px;
+      max-width: 460px;
       background: var(--card);
       border: 1px solid var(--border);
       border-top: 4px solid var(--orange);
@@ -40,6 +41,7 @@
     }
     .kicker { font-size: 11px; letter-spacing: 1.2px; text-transform: uppercase; color: var(--orange); font-weight: 700; }
     h1 { margin: 6px 0 18px; font-size: 22px; font-weight: 800; }
+    h2 { margin: 0 0 8px; font-size: 15px; font-weight: 800; color: #fff; }
     label { display: block; font-size: 12px; color: var(--muted); font-weight: 600; margin: 12px 0 6px; }
     input, textarea {
       width: 100%;
@@ -52,7 +54,7 @@
       outline: none;
     }
     input:focus, textarea:focus { border-color: var(--orange); }
-    textarea { resize: vertical; min-height: 74px; font-family: inherit; }
+    textarea { resize: vertical; min-height: 68px; font-family: inherit; }
     .btn {
       width: 100%;
       border: none;
@@ -62,14 +64,14 @@
       font-weight: 700;
       cursor: pointer;
       color: #fff;
-      margin-top: 14px;
+      margin-top: 12px;
       transition: transform 0.1s ease, opacity 0.2s ease;
     }
     .btn:active { transform: scale(0.99); }
     .btn:disabled { opacity: 0.55; cursor: not-allowed; }
-    .btn-login { background: var(--red); }
-    .btn-lock { background: var(--red); }
+    .btn-login, .btn-lock { background: var(--red); }
     .btn-unlock { background: var(--green); }
+    .btn-mail { background: var(--purple-btn); border: 1px solid rgba(248, 155, 34, 0.4); }
     .btn-ghost {
       background: transparent;
       border: 1px solid var(--border);
@@ -80,12 +82,17 @@
     .status-box {
       border-radius: 12px;
       padding: 14px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       border: 1px solid var(--border);
       background: rgba(255, 255, 255, 0.04);
+    }
+    .section-box {
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
     }
     .badge {
       padding: 5px 11px;
@@ -95,28 +102,30 @@
     }
     .badge-locked { background: rgba(198, 28, 39, 0.22); color: #fca5a5; border: 1px solid #c61c27; }
     .badge-open { background: rgba(22, 163, 74, 0.22); color: #86efac; border: 1px solid #16a34a; }
-    .msg { margin-top: 12px; font-size: 12.5px; text-align: center; min-height: 18px; }
+    .meta-txt { font-size: 12px; color: #d4d4d8; margin-bottom: 8px; }
+    .msg { margin-top: 10px; font-size: 12.5px; text-align: center; min-height: 18px; }
     .msg.err { color: #fca5a5; }
     .msg.ok { color: #86efac; }
-    .links { display: flex; gap: 10px; margin-top: 14px; }
+    .links { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
     .links a {
       flex: 1;
       text-align: center;
-      padding: 9px;
-      border-radius: 10px;
+      padding: 8px 10px;
+      border-radius: 9px;
       background: rgba(255,255,255,0.06);
       color: #fff;
       text-decoration: none;
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 600;
     }
+    .links a:hover { background: rgba(255,255,255,0.12); }
     .hidden { display: none; }
   </style>
 </head>
 <body>
   <div class="card">
     <div class="kicker">RoadMap &bull; Panel de Control</div>
-    <h1>Administración de Acceso</h1>
+    <h1>Administración</h1>
 
     <!-- PANTALLA DE LOGIN -->
     <div id="loginView">
@@ -130,11 +139,12 @@
       <div id="loginMsg" class="msg"></div>
     </div>
 
-    <!-- PANEL DE BLOQUEO -->
+    <!-- PANEL PRINCIPAL -->
     <div id="adminView" class="hidden">
+      <!-- 1. CONTROL DE ACCESO -->
       <div class="status-box">
         <div>
-          <div style="font-size:11px; color:var(--muted); font-weight:700;">ESTADO ACTUAL</div>
+          <div style="font-size:11px; color:var(--muted); font-weight:700;">ESTADO DEL PORTAL</div>
           <div id="updatedTxt" style="font-size:12px; color:#d4d4d8; margin-top:3px;">Consultando...</div>
         </div>
         <span id="statusBadge" class="badge">...</span>
@@ -146,22 +156,40 @@
       <button id="toggleBtn" class="btn btn-lock">Bloquear portal ahora</button>
       <div id="adminMsg" class="msg"></div>
 
-      <div class="links">
-        <a href="dashboard.html">Abrir Dashboard</a>
-        <a href="index.html">Abrir Inicio</a>
+      <!-- 2. ENVÍO MANUAL DE UNIDADES PLANIFICADAS -->
+      <div class="section-box">
+        <h2>Correo de Unidades Planificadas</h2>
+        <div id="unitsMeta" class="meta-txt">Verificando imágenes generadas...</div>
+        <div id="unitsPreviewLinks" class="links"></div>
+
+        <label for="unitsToInput">Destinatario(s) (separados por ";")</label>
+        <input id="unitsToInput" type="text" value="mdavilab@sigma-alimentos.com" />
+
+        <button id="sendUnitsBtn" class="btn btn-mail">Enviar reporte de unidades por correo</button>
+        <div id="unitsMsg" class="msg"></div>
       </div>
 
-      <button id="logoutBtn" class="btn btn-ghost">Cerrar sesión (desactivar Vista Coordinador)</button>
+      <!-- 3. ACCESOS Y CIERRE -->
+      <div class="section-box">
+        <div class="links" style="margin-top:0;">
+          <a href="dashboard.html">Abrir Dashboard</a>
+          <a href="index.html">Abrir Inicio</a>
+        </div>
+        <button id="logoutBtn" class="btn btn-ghost">Cerrar sesión (desactivar Vista Coordinador)</button>
+      </div>
     </div>
   </div>
 
   <script>
     const FLOW_URL = "https://default3205c38a2aa046818dc061687b1d33.1b.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/21/workflows/0312b161dc20480c9bc6d9f364f7ad1c/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=yEtGu931uTnlGjF_iA67ygzO3FAZAEXFr1j91ZLXMjc";
-    const LOCK_URL = "https://sigmaperu.github.io/RoadMap/config/portal_lock.json";
+    const BASE_URL = "https://sigmaperu.github.io/RoadMap";
+    const LOCK_URL = `${BASE_URL}/config/portal_lock.json`;
+    const UNITS_STATE_URL = `${BASE_URL}/reports/unidades_estado.json`;
     const BYPASS_KEY = "roadmap_coord_bypass";
 
     let creds = { user: "", pass: "" };
     let isLocked = false;
+    let unitsFecha = "";
 
     const loginView = document.getElementById("loginView");
     const adminView = document.getElementById("adminView");
@@ -172,6 +200,12 @@
     const statusBadge = document.getElementById("statusBadge");
     const updatedTxt = document.getElementById("updatedTxt");
     const customMsg = document.getElementById("customMsg");
+
+    const unitsMeta = document.getElementById("unitsMeta");
+    const unitsPreviewLinks = document.getElementById("unitsPreviewLinks");
+    const unitsToInput = document.getElementById("unitsToInput");
+    const sendUnitsBtn = document.getElementById("sendUnitsBtn");
+    const unitsMsg = document.getElementById("unitsMsg");
 
     async function callFlow(payload) {
       const res = await fetch(FLOW_URL, {
@@ -215,6 +249,22 @@
       }
     }
 
+    async function loadUnitsStatus() {
+      try {
+        const res = await fetch(`${UNITS_STATE_URL}?t=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) throw new Error();
+        const st = await res.json();
+        unitsFecha = st.fecha || "";
+        unitsMeta.innerHTML = `Listo: <b>${st.fecha}</b> &bull; <b>${st.total_unidades}</b> viajes &bull; Act: ${st.actualizado}`;
+        unitsPreviewLinks.innerHTML = (st.centros || [])
+          .map(c => `<a href="${BASE_URL}/reports/${c.img_file}?v=${st.version}" target="_blank" rel="noopener">Ver ${c.centro.split("-").pop()} (${c.unidades})</a>`)
+          .join("");
+      } catch (e) {
+        unitsMeta.textContent = "Aún no se han generado imágenes (ejecuta el workflow una vez).";
+        unitsPreviewLinks.innerHTML = "";
+      }
+    }
+
     loginBtn.addEventListener("click", async () => {
       const user = document.getElementById("userInput").value.trim();
       const pass = document.getElementById("passInput").value;
@@ -232,7 +282,7 @@
         localStorage.setItem(BYPASS_KEY, "1");
         loginView.classList.add("hidden");
         adminView.classList.remove("hidden");
-        await loadCurrentStatus();
+        await Promise.all([loadCurrentStatus(), loadUnitsStatus()]);
       } catch (err) {
         loginMsg.className = "msg err";
         loginMsg.textContent = err.message;
@@ -272,6 +322,34 @@
       }
     });
 
+    sendUnitsBtn.addEventListener("click", async () => {
+      const to = unitsToInput.value.trim();
+      if (!to) {
+        unitsMsg.className = "msg err";
+        unitsMsg.textContent = "Ingresa al menos un correo destinatario.";
+        return;
+      }
+      sendUnitsBtn.disabled = true;
+      unitsMsg.className = "msg";
+      unitsMsg.textContent = "Enviando correo vía Outlook...";
+      try {
+        const res = await callFlow({
+          action: "send_units",
+          user: creds.user,
+          pass: creds.pass,
+          to,
+          fecha: unitsFecha
+        });
+        unitsMsg.className = "msg ok";
+        unitsMsg.textContent = `Correo enviado correctamente a: ${res.sent_to}`;
+      } catch (err) {
+        unitsMsg.className = "msg err";
+        unitsMsg.textContent = `Error al enviar: ${err.message}`;
+      } finally {
+        sendUnitsBtn.disabled = false;
+      }
+    });
+
     document.getElementById("logoutBtn").addEventListener("click", () => {
       localStorage.removeItem(BYPASS_KEY);
       creds = { user: "", pass: "" };
@@ -279,6 +357,7 @@
       adminView.classList.add("hidden");
       loginView.classList.remove("hidden");
       loginMsg.textContent = "";
+      unitsMsg.textContent = "";
     });
   </script>
 </body>
