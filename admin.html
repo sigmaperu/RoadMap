@@ -209,7 +209,11 @@
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok || !data.ok) {
-        throw new Error(data.error || `Error HTTP ${res.status}`);
+        const errMsg =
+          typeof data.error === "object" && data.error !== null
+            ? `${data.error.code || "Error"}: ${data.error.message || JSON.stringify(data.error)}`
+            : data.error || `Error HTTP ${res.status}`;
+        throw new Error(errMsg);
       }
       return data;
     }
