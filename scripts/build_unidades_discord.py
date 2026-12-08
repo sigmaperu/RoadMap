@@ -150,7 +150,7 @@ def load_units_by_center(csv_path):
         })
 
     for centro in by_center:
-        by_center[centro].sort(key=lambda x: (-x["kg"], x["placa"]))
+        by_center[centro].sort(key=lambda x: x["placa"])
 
     return fecha_op, by_center
 
@@ -269,7 +269,7 @@ def render_center_image(centro, units, fecha_op, out_path):
     hora_gen = datetime.now(LIMA_TZ).strftime("%H:%M")
     draw.text(
         (inner_x0, fy),
-        f"Excluye FRT-001 y RES-CLI  •  Ordenado por Kg Planificados (desc.)  •  Generado: {hora_gen} hrs",
+        f"Excluye FRT-001 y RES-CLI  •  Ordenado por Placa (A-Z)  •  Generado: {hora_gen} hrs",
         font=f_foot,
         fill=C_MUTED,
     )
