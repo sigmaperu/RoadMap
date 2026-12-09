@@ -2,19 +2,23 @@ name: Generar Imágenes de Unidades para Discord
 
 on:
   push:
+    branches: [main]
     paths:
       - 'RoadMap.csv'
+      - 'scripts/build_unidades_discord.py'
   workflow_dispatch:
+    inputs:
+      run_night_cycle:
+        description: "Enviar las 4 imágenes a Discord y bloquear el portal"
+        type: boolean
+        required: false
+        default: false
 
 permissions:
   contents: write
 
-concurrency:
-  group: roadmap-main-push
-  cancel-in-progress: false
-
 jobs:
-  build-unidades-discord:
+  build-images:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repo
@@ -25,28 +29,22 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: Instalar Pillow y fuentes
-        run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq fonts-dejavu-core
-          pip install pillow
+      - name: Instalar Pillow
+        run: pip install pillow
 
-      - name: Generar imágenes y payload Discord
+      - name: Generar 4 imágenes PNG y payload
         run: python scripts/build_unidades_discord.py
 
-      - name: Publicar archivos en /reports
+      - name: Enviar a Discord y bloquear portal (ciclo nocturno automático)
+        if: contains(github.event.head_commit.message, '[auto-night]') || inputs.run_night_cycle == true
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+        run: python scripts/auto_publish_night.py
+
+      - name: Guardar cambios en el repositorio
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add reports/unidades_discord_payload.json reports/unidades_estado.json reports/unidades_*.png
-          if ! git diff --staged --quiet; then
-            git commit -m "chore: actualizar imágenes de unidades para Discord"
-            for i in 1 2 3; do
-              git pull --rebase --autostash origin main
-              if git push origin main; then
-                exit 0
-              fi
-              sleep 3
-            done
-            exit 1
-          fi
+          git add reports/ config/portal_lock.json
+          git diff --staged --quiet || git commit -m "chore: actualizar 4 reportes Discord y estado portal"
+          git push
