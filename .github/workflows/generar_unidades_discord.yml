@@ -6,6 +6,7 @@ on:
     paths:
       - 'RoadMap.csv'
       - 'scripts/build_unidades_discord.py'
+      - '.github/workflows/generar_unidades_discord.yml'
   workflow_dispatch:
     inputs:
       run_night_cycle:
