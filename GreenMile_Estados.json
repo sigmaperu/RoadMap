@@ -8128,7 +8128,7 @@
     "LatitudActual": -12.58246,
     "LongitudActual": -76.70081,
     "FuenteCoordenada": "PARADA",
-    "DeliveryStatusRaw": "PENDING",
+    "DeliveryStatusRaw": "IN_PROGRESS",
     "MotivoNoEntrega": "",
     "MotivoCancelacion": "",
     "GreenMileRouteKey": "APS-717",
