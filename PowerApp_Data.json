@@ -5464,7 +5464,7 @@
     "KgPlanificados": 3.88,
     "EstadoMigracion": "MIGRADO",
     "EstadoConexion": "CONECTADO",
-    "EstadoEntrega": "PENDIENTE",
+    "EstadoEntrega": "ENTREGADO",
     "Latitude": -12.76541,
     "Longitude": -76.60621,
     "LatitudActual": -12.76541,
