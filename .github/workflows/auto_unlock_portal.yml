@@ -1,0 +1,51 @@
+name: Desbloquear Portal Automáticamente (05:50 Lima)
+
+on:
+  schedule:
+    # 05:50 hora Lima (UTC-5) de lunes a sábado = 10:50 UTC (1-6)
+    - cron: '50 10 * * 1-6'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  unlock-portal:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Desbloquear portal_lock.json
+        run: |
+          python3 - << 'EOF'
+          import json, os
+          from datetime import datetime, timedelta, timezone
+
+          path = "config/portal_lock.json"
+          os.makedirs("config", exist_ok=True)
+          now_str = datetime.now(timezone(timedelta(hours=-5))).strftime("%d/%m/%Y %H:%M")
+
+          cfg = {
+              "bloqueado": False,
+              "mensaje": "Programación en validación operativa. Tus rutas estarán disponibles próximamente.",
+              "actualizado": now_str,
+          }
+          if os.path.exists(path):
+              with open(path, "r", encoding="utf-8") as f:
+                  existing = json.load(f)
+              if isinstance(existing, dict) and existing.get("mensaje"):
+                  cfg["mensaje"] = existing["mensaje"]
+
+          with open(path, "w", encoding="utf-8") as f:
+              json.dump(cfg, f, ensure_ascii=False, indent=2)
+          print(f"OK: Portal desbloqueado automáticamente ({now_str}).")
+          EOF
+
+      - name: Guardar desbloqueo en main
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add config/portal_lock.json
+          git diff --staged --quiet || git commit -m "chore: desbloqueo automático 05:50 Lima"
+          git push
