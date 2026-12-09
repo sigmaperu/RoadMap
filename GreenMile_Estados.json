@@ -82,7 +82,7 @@
     "LatitudActual": -12.06688,
     "LongitudActual": -77.04743,
     "FuenteCoordenada": "PARADA",
-    "DeliveryStatusRaw": "PENDING",
+    "DeliveryStatusRaw": "IN_PROGRESS",
     "MotivoNoEntrega": "",
     "MotivoCancelacion": "",
     "GreenMileRouteKey": "B4V-736",
