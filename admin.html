@@ -13,6 +13,7 @@
       --orange: #f89b22;
       --green: #16a34a;
       --discord: #5865F2;
+      --descartes: #0284c7;
       --text: #f4f4f5;
       --muted: #a1a1aa;
     }
@@ -52,6 +53,7 @@
       font-size: 14px;
       outline: none;
     }
+    input[type="date"] { color-scheme: dark; }
     input:focus, textarea:focus { border-color: var(--orange); }
     textarea { resize: vertical; min-height: 68px; font-family: inherit; }
     .btn {
@@ -67,9 +69,10 @@
       transition: transform 0.1s ease, opacity 0.2s ease;
     }
     .btn:active { transform: scale(0.99); }
-    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
     .btn-login, .btn-lock { background: var(--red); }
     .btn-unlock { background: var(--green); }
+    .btn-descartes { background: var(--descartes); }
     .btn-discord { background: var(--discord); }
     .btn-ghost {
       background: transparent;
@@ -101,10 +104,11 @@
     }
     .badge-locked { background: rgba(198, 28, 39, 0.22); color: #fca5a5; border: 1px solid #c61c27; }
     .badge-open { background: rgba(22, 163, 74, 0.22); color: #86efac; border: 1px solid #16a34a; }
-    .meta-txt { font-size: 12px; color: #d4d4d8; margin-bottom: 8px; }
+    .meta-txt { font-size: 12px; color: #d4d4d8; margin-bottom: 8px; line-height: 1.45; }
     .msg { margin-top: 10px; font-size: 12.5px; text-align: center; min-height: 18px; }
     .msg.err { color: #fca5a5; }
     .msg.ok { color: #86efac; }
+    .msg.warn { color: #fde68a; }
     .links { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
     .links a {
       flex: 1;
@@ -118,6 +122,18 @@
       font-weight: 600;
     }
     .links a:hover { background: rgba(255,255,255,0.12); }
+    .cancel-link {
+      display: block;
+      margin-top: 8px;
+      text-align: center;
+      font-size: 11.5px;
+      color: var(--muted);
+      cursor: pointer;
+      text-decoration: underline;
+      background: none;
+      border: none;
+      width: 100%;
+    }
     .hidden { display: none; }
   </style>
 </head>
@@ -155,9 +171,21 @@
       <button id="toggleBtn" class="btn btn-lock">Bloquear portal ahora</button>
       <div id="adminMsg" class="msg"></div>
 
-      <!-- 2. ENVÍO MANUAL A DISCORD -->
+      <!-- 2. SINCRONIZAR DESCARTES -->
       <div class="section-box">
-        <h2>Unidades Planificadas por Centro</h2>
+        <h2>1. Descargar RoadMap desde Descartes</h2>
+        <div id="dateHint" class="meta-txt">Selecciona la fecha operativa (Región PE: ATE + ATE2 + Chancay).</div>
+        <label for="descartesDateInput">Fecha de programación</label>
+        <input id="descartesDateInput" type="date" />
+
+        <button id="syncDescartesBtn" class="btn btn-descartes">Sincronizar RoadMap desde Descartes</button>
+        <div id="descartesMsg" class="msg"></div>
+        <button id="cancelSyncBtn" class="cancel-link hidden">Cancelar espera y desbloquear Discord</button>
+      </div>
+
+      <!-- 3. ENVÍO MANUAL A DISCORD -->
+      <div class="section-box">
+        <h2>2. Unidades Planificadas por Centro</h2>
         <div id="unitsMeta" class="meta-txt">Verificando imágenes generadas...</div>
         <div id="unitsPreviewLinks" class="links"></div>
 
@@ -165,7 +193,7 @@
         <div id="discordMsg" class="msg"></div>
       </div>
 
-      <!-- 3. ACCESOS Y CIERRE -->
+      <!-- 4. ACCESOS Y CIERRE -->
       <div class="section-box">
         <div class="links" style="margin-top:0;">
           <a href="dashboard.html">Abrir Dashboard</a>
@@ -182,9 +210,12 @@
     const LOCK_URL = `${BASE_URL}/config/portal_lock.json`;
     const UNITS_STATE_URL = `${BASE_URL}/reports/unidades_estado.json`;
     const BYPASS_KEY = "roadmap_coord_bypass";
+    const SYNC_LOCK_KEY = "roadmap_descartes_sync_pending";
 
     let creds = { user: "", pass: "" };
     let isLocked = false;
+    let currentUnitsVersion = null;
+    let pollTimer = null;
 
     const loginView = document.getElementById("loginView");
     const adminView = document.getElementById("adminView");
@@ -196,10 +227,30 @@
     const updatedTxt = document.getElementById("updatedTxt");
     const customMsg = document.getElementById("customMsg");
 
+    const descartesDateInput = document.getElementById("descartesDateInput");
+    const dateHint = document.getElementById("dateHint");
+    const syncDescartesBtn = document.getElementById("syncDescartesBtn");
+    const descartesMsg = document.getElementById("descartesMsg");
+    const cancelSyncBtn = document.getElementById("cancelSyncBtn");
+
     const unitsMeta = document.getElementById("unitsMeta");
     const unitsPreviewLinks = document.getElementById("unitsPreviewLinks");
     const sendDiscordBtn = document.getElementById("sendDiscordBtn");
     const discordMsg = document.getElementById("discordMsg");
+
+    function initDefaultDescartesDate() {
+      const now = new Date();
+      const isSaturday = now.getDay() === 6;
+      const offsetDays = isSaturday ? 2 : 1; // Sábado -> Lunes; resto -> Mañana
+      const target = new Date(now.getFullYear(), now.getMonth(), now.getDate() + offsetDays);
+      const yyyy = target.getFullYear();
+      const mm = String(target.getMonth() + 1).padStart(2, "0");
+      const dd = String(target.getDate()).padStart(2, "0");
+      descartesDateInput.value = `${yyyy}-${mm}-${dd}`;
+      dateHint.textContent = isSaturday
+        ? "Hoy es sábado: se preseleccionó el lunes (modo Custom). Puedes cambiarla si necesitas otra fecha."
+        : "Preseleccionado: mañana (Tomorrow). Si cambias la fecha, Descartes usará modo Custom.";
+    }
 
     async function callFlow(payload) {
       const res = await fetch(FLOW_URL, {
@@ -247,18 +298,114 @@
       }
     }
 
+    async function fetchUnitsState() {
+      const res = await fetch(`${UNITS_STATE_URL}?t=${Date.now()}`, { cache: "no-store" });
+      if (!res.ok) return null;
+      return await res.json();
+    }
+
+    function renderUnitsState(st) {
+      if (!st) {
+        unitsMeta.textContent = "Aún no se han generado imágenes.";
+        unitsPreviewLinks.innerHTML = "";
+        return;
+      }
+      currentUnitsVersion = st.version || null;
+      unitsMeta.innerHTML = `Listo: <b>${st.fecha}</b> &bull; <b>${st.total_unidades}</b> viajes &bull; Act: ${st.actualizado}`;
+      unitsPreviewLinks.innerHTML = (st.centros || [])
+        .map(c => `<a href="${BASE_URL}/reports/${c.img_file}?v=${st.version}" target="_blank" rel="noopener">Ver ${c.centro.split("-").pop()} (${c.unidades})</a>`)
+        .join("");
+    }
+
     async function loadUnitsStatus() {
       try {
-        const res = await fetch(`${UNITS_STATE_URL}?t=${Date.now()}`, { cache: "no-store" });
-        if (!res.ok) throw new Error();
-        const st = await res.json();
-        unitsMeta.innerHTML = `Listo: <b>${st.fecha}</b> &bull; <b>${st.total_unidades}</b> viajes &bull; Act: ${st.actualizado}`;
-        unitsPreviewLinks.innerHTML = (st.centros || [])
-          .map(c => `<a href="${BASE_URL}/reports/${c.img_file}?v=${st.version}" target="_blank" rel="noopener">Ver ${c.centro.split("-").pop()} (${c.unidades})</a>`)
-          .join("");
+        const st = await fetchUnitsState();
+        renderUnitsState(st);
       } catch (e) {
-        unitsMeta.textContent = "Aún no se han generado imágenes (ejecuta el workflow una vez).";
-        unitsPreviewLinks.innerHTML = "";
+        renderUnitsState(null);
+      }
+    }
+
+    function setDiscordWaitingMode(waiting, text = "") {
+      if (waiting) {
+        sendDiscordBtn.disabled = true;
+        sendDiscordBtn.textContent = "Esperando nuevas imágenes de Descartes...";
+        syncDescartesBtn.disabled = true;
+        cancelSyncBtn.classList.remove("hidden");
+        if (text) {
+          descartesMsg.className = "msg warn";
+          descartesMsg.textContent = text;
+        }
+      } else {
+        sendDiscordBtn.disabled = false;
+        sendDiscordBtn.textContent = "Enviar 3 imágenes a Discord";
+        syncDescartesBtn.disabled = false;
+        cancelSyncBtn.classList.add("hidden");
+      }
+    }
+
+    function stopPolling(clearStorage = true) {
+      if (pollTimer) {
+        clearInterval(pollTimer);
+        pollTimer = null;
+      }
+      if (clearStorage) {
+        localStorage.removeItem(SYNC_LOCK_KEY);
+      }
+      setDiscordWaitingMode(false);
+    }
+
+    function startPollingForNewImages(baselineVersion, startedAt) {
+      if (pollTimer) clearInterval(pollTimer);
+      setDiscordWaitingMode(true, "Descargando desde Descartes y generando imágenes (puede tomar 2–3 min)...");
+
+      const check = async () => {
+        const elapsedSec = Math.floor((Date.now() - startedAt) / 1000);
+        if (elapsedSec > 420) {
+          stopPolling(true);
+          descartesMsg.className = "msg err";
+          descartesMsg.textContent = "Tiempo agotado (7 min). Revisa GitHub Actions en descartes-sync.";
+          return;
+        }
+
+        const mm = Math.floor(elapsedSec / 60);
+        const ss = String(elapsedSec % 60).padStart(2, "0");
+        descartesMsg.className = "msg warn";
+        descartesMsg.textContent = `Sincronizando Descartes → RoadMap → Imágenes... (${mm}:${ss})`;
+
+        try {
+          const st = await fetchUnitsState();
+          if (st && st.version && st.version !== baselineVersion) {
+            renderUnitsState(st);
+            stopPolling(true);
+            descartesMsg.className = "msg ok";
+            descartesMsg.textContent = `¡Listo! Imágenes actualizadas (${st.fecha} • ${st.total_unidades} viajes). Ya puedes enviar a Discord.`;
+          }
+        } catch (e) {
+          // Sigue intentando en el siguiente intervalo
+        }
+      };
+
+      check();
+      pollTimer = setInterval(check, 10000);
+    }
+
+    function resumePendingSyncIfAny() {
+      try {
+        const raw = localStorage.getItem(SYNC_LOCK_KEY);
+        if (!raw) return;
+        const pending = JSON.parse(raw);
+        if (!pending || Date.now() - pending.startedAt > 420000) {
+          localStorage.removeItem(SYNC_LOCK_KEY);
+          return;
+        }
+        if (currentUnitsVersion && currentUnitsVersion !== pending.baselineVersion) {
+          localStorage.removeItem(SYNC_LOCK_KEY);
+          return;
+        }
+        startPollingForNewImages(pending.baselineVersion, pending.startedAt);
+      } catch (e) {
+        localStorage.removeItem(SYNC_LOCK_KEY);
       }
     }
 
@@ -277,9 +424,11 @@
         await callFlow({ action: "login", user, pass });
         creds = { user, pass };
         localStorage.setItem(BYPASS_KEY, "1");
+        initDefaultDescartesDate();
         loginView.classList.add("hidden");
         adminView.classList.remove("hidden");
         await Promise.all([loadCurrentStatus(), loadUnitsStatus()]);
+        resumePendingSyncIfAny();
       } catch (err) {
         loginMsg.className = "msg err";
         loginMsg.textContent = err.message;
@@ -319,6 +468,36 @@
       }
     });
 
+    syncDescartesBtn.addEventListener("click", async () => {
+      const targetDate = descartesDateInput.value;
+      const baselineVersion = currentUnitsVersion || "none";
+      const startedAt = Date.now();
+
+      discordMsg.textContent = "";
+      setDiscordWaitingMode(true, "Disparando descarga en Descartes...");
+
+      try {
+        await callFlow({
+          action: "sync_descartes",
+          user: creds.user,
+          pass: creds.pass,
+          target_date: targetDate
+        });
+        localStorage.setItem(SYNC_LOCK_KEY, JSON.stringify({ baselineVersion, startedAt }));
+        startPollingForNewImages(baselineVersion, startedAt);
+      } catch (err) {
+        stopPolling(true);
+        descartesMsg.className = "msg err";
+        descartesMsg.textContent = `No se pudo iniciar la sincronización: ${err.message}`;
+      }
+    });
+
+    cancelSyncBtn.addEventListener("click", () => {
+      stopPolling(true);
+      descartesMsg.className = "msg";
+      descartesMsg.textContent = "Espera cancelada. Botón de Discord desbloqueado.";
+    });
+
     sendDiscordBtn.addEventListener("click", async () => {
       sendDiscordBtn.disabled = true;
       discordMsg.className = "msg";
@@ -340,6 +519,7 @@
     });
 
     document.getElementById("logoutBtn").addEventListener("click", () => {
+      stopPolling(false);
       localStorage.removeItem(BYPASS_KEY);
       creds = { user: "", pass: "" };
       document.getElementById("passInput").value = "";
@@ -347,6 +527,7 @@
       loginView.classList.remove("hidden");
       loginMsg.textContent = "";
       discordMsg.textContent = "";
+      descartesMsg.textContent = "";
     });
   </script>
 </body>
