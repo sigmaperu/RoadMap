@@ -49,6 +49,10 @@ jobs:
           git add reports/ config/portal_lock.json
           if ! git diff --staged --quiet; then
             git commit -m "chore: actualizar 4 reportes Discord y estado portal"
-            git pull --rebase origin main
-            git push origin main
+            for i in 1 2 3 4 5; do
+              git pull --rebase origin main && git push origin main && exit 0
+              echo "Colisión al hacer push (intento $i/5), reintentando..."
+              sleep $((RANDOM % 5 + 2))
+            done
+            exit 1
           fi
