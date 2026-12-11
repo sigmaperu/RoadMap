@@ -36,6 +36,19 @@ jobs:
       - name: Generar 4 imágenes PNG y payload
         run: python scripts/build_unidades_discord.py
 
+      - name: Actualizar Detalle Placas ATE 02 en Google Sheets
+        if: env.GSHEET_URL != ''
+        continue-on-error: true
+        env:
+          GSHEET_URL: ${{ secrets.GSHEET_ATE02_WEBHOOK_URL }}
+        run: |
+          RESP=$(curl -fsSL \
+            -H "Content-Type: application/json" \
+            -d '{"secret":"RM-Sheets-ATE02-2026"}' \
+            "$GSHEET_URL")
+          echo "Respuesta Google Sheets: $RESP"
+          echo "$RESP" | grep -q '"ok":true'
+
       - name: Enviar a Discord y bloquear portal (ciclo nocturno automático)
         if: contains(github.event.head_commit.message, '[auto-night]') || inputs.run_night_cycle == true
         env:
