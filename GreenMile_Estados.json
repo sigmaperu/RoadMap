@@ -126,21 +126,6 @@
     "GreenMileRouteDate": "2026-12-16"
   },
   {
-    "ShipmentCustom": "3033128274",
-    "VehicleKey": "BLJ-907",
-    "Location": "0780-ATE2",
-    "FechaOperacion": "2026-12-16",
-    "EstadoMigracion": "NO MIGRADO",
-    "EstadoConexion": "NO APLICA",
-    "EstadoEntrega": "SIN INFORMACION",
-    "LatitudActual": null,
-    "LongitudActual": null,
-    "FuenteCoordenada": "",
-    "DeliveryStatusRaw": "",
-    "MotivoNoEntrega": "",
-    "MotivoCancelacion": ""
-  },
-  {
     "ShipmentCustom": "3033128280",
     "VehicleKey": "CKH-809",
     "Location": "0780-ATE2",
@@ -237,11 +222,11 @@
     "FechaOperacion": "2026-12-16",
     "EstadoMigracion": "MIGRADO",
     "EstadoConexion": "CONECTADO",
-    "EstadoEntrega": "PENDIENTE",
+    "EstadoEntrega": "ENTREGADO",
     "LatitudActual": -12.07263,
     "LongitudActual": -77.00935,
     "FuenteCoordenada": "PARADA",
-    "DeliveryStatusRaw": "PENDING",
+    "DeliveryStatusRaw": "DELIVERED",
     "MotivoNoEntrega": "",
     "MotivoCancelacion": "",
     "GreenMileRouteKey": "AZD-758",
@@ -283,21 +268,6 @@
     "GreenMileRouteKey": "AZX-935",
     "GreenMileLocation": "0780-ATE2",
     "GreenMileRouteDate": "2026-12-16"
-  },
-  {
-    "ShipmentCustom": "3033678405",
-    "VehicleKey": "CKJ-738",
-    "Location": "0780-ATE2",
-    "FechaOperacion": "2026-12-16",
-    "EstadoMigracion": "NO MIGRADO",
-    "EstadoConexion": "NO APLICA",
-    "EstadoEntrega": "SIN INFORMACION",
-    "LatitudActual": null,
-    "LongitudActual": null,
-    "FuenteCoordenada": "",
-    "DeliveryStatusRaw": "",
-    "MotivoNoEntrega": "",
-    "MotivoCancelacion": ""
   },
   {
     "ShipmentCustom": "3033711008",
@@ -1428,21 +1398,6 @@
     "GreenMileRouteDate": "2026-12-16"
   },
   {
-    "ShipmentCustom": "3034268308",
-    "VehicleKey": "CKJ-738",
-    "Location": "0780-ATE2",
-    "FechaOperacion": "2026-12-16",
-    "EstadoMigracion": "NO MIGRADO",
-    "EstadoConexion": "NO APLICA",
-    "EstadoEntrega": "SIN INFORMACION",
-    "LatitudActual": null,
-    "LongitudActual": null,
-    "FuenteCoordenada": "",
-    "DeliveryStatusRaw": "",
-    "MotivoNoEntrega": "",
-    "MotivoCancelacion": ""
-  },
-  {
     "ShipmentCustom": "3034297052",
     "VehicleKey": "BXX-890",
     "Location": "0780-ATE2",
@@ -1477,21 +1432,6 @@
     "GreenMileRouteKey": "BHN-735",
     "GreenMileLocation": "0780-ATE2",
     "GreenMileRouteDate": "2026-12-16"
-  },
-  {
-    "ShipmentCustom": "3034304560",
-    "VehicleKey": "BNY-776",
-    "Location": "0780-ATE2",
-    "FechaOperacion": "2026-12-16",
-    "EstadoMigracion": "NO MIGRADO",
-    "EstadoConexion": "NO APLICA",
-    "EstadoEntrega": "SIN INFORMACION",
-    "LatitudActual": null,
-    "LongitudActual": null,
-    "FuenteCoordenada": "",
-    "DeliveryStatusRaw": "",
-    "MotivoNoEntrega": "",
-    "MotivoCancelacion": ""
   },
   {
     "ShipmentCustom": "3034306480",
@@ -1674,21 +1614,6 @@
     "GreenMileRouteDate": "2026-12-16"
   },
   {
-    "ShipmentCustom": "3034344952",
-    "VehicleKey": "BNY-776",
-    "Location": "0780-ATE2",
-    "FechaOperacion": "2026-12-16",
-    "EstadoMigracion": "NO MIGRADO",
-    "EstadoConexion": "NO APLICA",
-    "EstadoEntrega": "SIN INFORMACION",
-    "LatitudActual": null,
-    "LongitudActual": null,
-    "FuenteCoordenada": "",
-    "DeliveryStatusRaw": "",
-    "MotivoNoEntrega": "",
-    "MotivoCancelacion": ""
-  },
-  {
     "ShipmentCustom": "3034344953",
     "VehicleKey": "CHQ-902",
     "Location": "0780-ATE2",
@@ -1753,36 +1678,6 @@
     "GreenMileRouteKey": "CKH-809",
     "GreenMileLocation": "0780-ATE2",
     "GreenMileRouteDate": "2026-12-16"
-  },
-  {
-    "ShipmentCustom": "3034344957",
-    "VehicleKey": "BNY-776",
-    "Location": "0780-ATE2",
-    "FechaOperacion": "2026-12-16",
-    "EstadoMigracion": "NO MIGRADO",
-    "EstadoConexion": "NO APLICA",
-    "EstadoEntrega": "SIN INFORMACION",
-    "LatitudActual": null,
-    "LongitudActual": null,
-    "FuenteCoordenada": "",
-    "DeliveryStatusRaw": "",
-    "MotivoNoEntrega": "",
-    "MotivoCancelacion": ""
-  },
-  {
-    "ShipmentCustom": "3034344958",
-    "VehicleKey": "BNY-776",
-    "Location": "0780-ATE2",
-    "FechaOperacion": "2026-12-16",
-    "EstadoMigracion": "NO MIGRADO",
-    "EstadoConexion": "NO APLICA",
-    "EstadoEntrega": "SIN INFORMACION",
-    "LatitudActual": null,
-    "LongitudActual": null,
-    "FuenteCoordenada": "",
-    "DeliveryStatusRaw": "",
-    "MotivoNoEntrega": "",
-    "MotivoCancelacion": ""
   },
   {
     "ShipmentCustom": "3034344970",
@@ -2358,21 +2253,6 @@
     "GreenMileRouteDate": "2026-12-16"
   },
   {
-    "ShipmentCustom": "3034390766",
-    "VehicleKey": "CKJ-738",
-    "Location": "0780-ATE2",
-    "FechaOperacion": "2026-12-16",
-    "EstadoMigracion": "NO MIGRADO",
-    "EstadoConexion": "NO APLICA",
-    "EstadoEntrega": "SIN INFORMACION",
-    "LatitudActual": null,
-    "LongitudActual": null,
-    "FuenteCoordenada": "",
-    "DeliveryStatusRaw": "",
-    "MotivoNoEntrega": "",
-    "MotivoCancelacion": ""
-  },
-  {
     "ShipmentCustom": "3034397795",
     "VehicleKey": "CBK-791",
     "Location": "0780-ATE2",
@@ -2877,21 +2757,6 @@
     "GreenMileRouteDate": "2026-12-16"
   },
   {
-    "ShipmentCustom": "3034425575",
-    "VehicleKey": "BNY-776",
-    "Location": "0780-ATE2",
-    "FechaOperacion": "2026-12-16",
-    "EstadoMigracion": "NO MIGRADO",
-    "EstadoConexion": "NO APLICA",
-    "EstadoEntrega": "SIN INFORMACION",
-    "LatitudActual": null,
-    "LongitudActual": null,
-    "FuenteCoordenada": "",
-    "DeliveryStatusRaw": "",
-    "MotivoNoEntrega": "",
-    "MotivoCancelacion": ""
-  },
-  {
     "ShipmentCustom": "3034425705",
     "VehicleKey": "AVO-887",
     "Location": "0780-ATE2",
@@ -3327,11 +3192,11 @@
     "FechaOperacion": "2026-12-16",
     "EstadoMigracion": "MIGRADO",
     "EstadoConexion": "CONECTADO",
-    "EstadoEntrega": "PENDIENTE",
+    "EstadoEntrega": "ENTREGADO",
     "LatitudActual": -12.073,
     "LongitudActual": -77.00916,
     "FuenteCoordenada": "PARADA",
-    "DeliveryStatusRaw": "PENDING",
+    "DeliveryStatusRaw": "DELIVERED",
     "MotivoNoEntrega": "",
     "MotivoCancelacion": "",
     "GreenMileRouteKey": "AZD-758",
@@ -3391,21 +3256,6 @@
     "GreenMileRouteKey": "BXX-890",
     "GreenMileLocation": "0780-ATE2",
     "GreenMileRouteDate": "2026-12-16"
-  },
-  {
-    "ShipmentCustom": "3034446832",
-    "VehicleKey": "BLJ-907",
-    "Location": "0780-ATE2",
-    "FechaOperacion": "2026-12-16",
-    "EstadoMigracion": "NO MIGRADO",
-    "EstadoConexion": "NO APLICA",
-    "EstadoEntrega": "SIN INFORMACION",
-    "LatitudActual": null,
-    "LongitudActual": null,
-    "FuenteCoordenada": "",
-    "DeliveryStatusRaw": "",
-    "MotivoNoEntrega": "",
-    "MotivoCancelacion": ""
   },
   {
     "ShipmentCustom": "3034447508",
@@ -4695,36 +4545,6 @@
     "GreenMileRouteDate": "2026-12-16"
   },
   {
-    "ShipmentCustom": "3034486808",
-    "VehicleKey": "BLJ-907",
-    "Location": "0780-ATE2",
-    "FechaOperacion": "2026-12-16",
-    "EstadoMigracion": "NO MIGRADO",
-    "EstadoConexion": "NO APLICA",
-    "EstadoEntrega": "SIN INFORMACION",
-    "LatitudActual": null,
-    "LongitudActual": null,
-    "FuenteCoordenada": "",
-    "DeliveryStatusRaw": "",
-    "MotivoNoEntrega": "",
-    "MotivoCancelacion": ""
-  },
-  {
-    "ShipmentCustom": "3034486973",
-    "VehicleKey": "BNY-776",
-    "Location": "0780-ATE2",
-    "FechaOperacion": "2026-12-16",
-    "EstadoMigracion": "NO MIGRADO",
-    "EstadoConexion": "NO APLICA",
-    "EstadoEntrega": "SIN INFORMACION",
-    "LatitudActual": null,
-    "LongitudActual": null,
-    "FuenteCoordenada": "",
-    "DeliveryStatusRaw": "",
-    "MotivoNoEntrega": "",
-    "MotivoCancelacion": ""
-  },
-  {
     "ShipmentCustom": "3034487264",
     "VehicleKey": "BXX-890",
     "Location": "0780-ATE2",
@@ -4885,21 +4705,6 @@
     "GreenMileRouteKey": "F8X-854",
     "GreenMileLocation": "0780-ATE2",
     "GreenMileRouteDate": "2026-12-16"
-  },
-  {
-    "ShipmentCustom": "3034489599",
-    "VehicleKey": "BLJ-907",
-    "Location": "0780-ATE2",
-    "FechaOperacion": "2026-12-16",
-    "EstadoMigracion": "NO MIGRADO",
-    "EstadoConexion": "NO APLICA",
-    "EstadoEntrega": "SIN INFORMACION",
-    "LatitudActual": null,
-    "LongitudActual": null,
-    "FuenteCoordenada": "",
-    "DeliveryStatusRaw": "",
-    "MotivoNoEntrega": "",
-    "MotivoCancelacion": ""
   },
   {
     "ShipmentCustom": "3034489602",
@@ -5100,51 +4905,6 @@
     "GreenMileRouteDate": "2026-12-16"
   },
   {
-    "ShipmentCustom": "3034491599",
-    "VehicleKey": "BNY-776",
-    "Location": "0780-ATE2",
-    "FechaOperacion": "2026-12-16",
-    "EstadoMigracion": "NO MIGRADO",
-    "EstadoConexion": "NO APLICA",
-    "EstadoEntrega": "SIN INFORMACION",
-    "LatitudActual": null,
-    "LongitudActual": null,
-    "FuenteCoordenada": "",
-    "DeliveryStatusRaw": "",
-    "MotivoNoEntrega": "",
-    "MotivoCancelacion": ""
-  },
-  {
-    "ShipmentCustom": "3034491600",
-    "VehicleKey": "BNY-776",
-    "Location": "0780-ATE2",
-    "FechaOperacion": "2026-12-16",
-    "EstadoMigracion": "NO MIGRADO",
-    "EstadoConexion": "NO APLICA",
-    "EstadoEntrega": "SIN INFORMACION",
-    "LatitudActual": null,
-    "LongitudActual": null,
-    "FuenteCoordenada": "",
-    "DeliveryStatusRaw": "",
-    "MotivoNoEntrega": "",
-    "MotivoCancelacion": ""
-  },
-  {
-    "ShipmentCustom": "3034491601",
-    "VehicleKey": "BNY-776",
-    "Location": "0780-ATE2",
-    "FechaOperacion": "2026-12-16",
-    "EstadoMigracion": "NO MIGRADO",
-    "EstadoConexion": "NO APLICA",
-    "EstadoEntrega": "SIN INFORMACION",
-    "LatitudActual": null,
-    "LongitudActual": null,
-    "FuenteCoordenada": "",
-    "DeliveryStatusRaw": "",
-    "MotivoNoEntrega": "",
-    "MotivoCancelacion": ""
-  },
-  {
     "ShipmentCustom": "3034491602",
     "VehicleKey": "D1P-751",
     "Location": "0780-ATE2",
@@ -5197,36 +4957,6 @@
     "GreenMileRouteKey": "D1P-751",
     "GreenMileLocation": "0780-ATE2",
     "GreenMileRouteDate": "2026-12-16"
-  },
-  {
-    "ShipmentCustom": "3034491605",
-    "VehicleKey": "BNY-776",
-    "Location": "0780-ATE2",
-    "FechaOperacion": "2026-12-16",
-    "EstadoMigracion": "NO MIGRADO",
-    "EstadoConexion": "NO APLICA",
-    "EstadoEntrega": "SIN INFORMACION",
-    "LatitudActual": null,
-    "LongitudActual": null,
-    "FuenteCoordenada": "",
-    "DeliveryStatusRaw": "",
-    "MotivoNoEntrega": "",
-    "MotivoCancelacion": ""
-  },
-  {
-    "ShipmentCustom": "3034491606",
-    "VehicleKey": "BNY-776",
-    "Location": "0780-ATE2",
-    "FechaOperacion": "2026-12-16",
-    "EstadoMigracion": "NO MIGRADO",
-    "EstadoConexion": "NO APLICA",
-    "EstadoEntrega": "SIN INFORMACION",
-    "LatitudActual": null,
-    "LongitudActual": null,
-    "FuenteCoordenada": "",
-    "DeliveryStatusRaw": "",
-    "MotivoNoEntrega": "",
-    "MotivoCancelacion": ""
   },
   {
     "ShipmentCustom": "3034491607",
@@ -5748,21 +5478,6 @@
     "GreenMileRouteDate": "2026-12-16"
   },
   {
-    "ShipmentCustom": "3034500861",
-    "VehicleKey": "BLJ-907",
-    "Location": "0780-ATE2",
-    "FechaOperacion": "2026-12-16",
-    "EstadoMigracion": "NO MIGRADO",
-    "EstadoConexion": "NO APLICA",
-    "EstadoEntrega": "SIN INFORMACION",
-    "LatitudActual": null,
-    "LongitudActual": null,
-    "FuenteCoordenada": "",
-    "DeliveryStatusRaw": "",
-    "MotivoNoEntrega": "",
-    "MotivoCancelacion": ""
-  },
-  {
     "ShipmentCustom": "3034500889",
     "VehicleKey": "C2H-866",
     "Location": "0780-ATE2",
@@ -5887,36 +5602,6 @@
     "GreenMileRouteKey": "D9A-853",
     "GreenMileLocation": "0780-ATE2",
     "GreenMileRouteDate": "2026-12-16"
-  },
-  {
-    "ShipmentCustom": "3034501212",
-    "VehicleKey": "BLJ-907",
-    "Location": "0780-ATE2",
-    "FechaOperacion": "2026-12-16",
-    "EstadoMigracion": "NO MIGRADO",
-    "EstadoConexion": "NO APLICA",
-    "EstadoEntrega": "SIN INFORMACION",
-    "LatitudActual": null,
-    "LongitudActual": null,
-    "FuenteCoordenada": "",
-    "DeliveryStatusRaw": "",
-    "MotivoNoEntrega": "",
-    "MotivoCancelacion": ""
-  },
-  {
-    "ShipmentCustom": "3034501214",
-    "VehicleKey": "BLJ-907",
-    "Location": "0780-ATE2",
-    "FechaOperacion": "2026-12-16",
-    "EstadoMigracion": "NO MIGRADO",
-    "EstadoConexion": "NO APLICA",
-    "EstadoEntrega": "SIN INFORMACION",
-    "LatitudActual": null,
-    "LongitudActual": null,
-    "FuenteCoordenada": "",
-    "DeliveryStatusRaw": "",
-    "MotivoNoEntrega": "",
-    "MotivoCancelacion": ""
   },
   {
     "ShipmentCustom": "3034501219",
@@ -6259,21 +5944,6 @@
     "GreenMileRouteKey": "AZD-758",
     "GreenMileLocation": "0780-ATE2",
     "GreenMileRouteDate": "2026-12-16"
-  },
-  {
-    "ShipmentCustom": "3034501250",
-    "VehicleKey": "CKJ-738",
-    "Location": "0780-ATE2",
-    "FechaOperacion": "2026-12-16",
-    "EstadoMigracion": "NO MIGRADO",
-    "EstadoConexion": "NO APLICA",
-    "EstadoEntrega": "SIN INFORMACION",
-    "LatitudActual": null,
-    "LongitudActual": null,
-    "FuenteCoordenada": "",
-    "DeliveryStatusRaw": "",
-    "MotivoNoEntrega": "",
-    "MotivoCancelacion": ""
   },
   {
     "ShipmentCustom": "3034501251",
@@ -7692,21 +7362,6 @@
     "GreenMileRouteDate": "2026-12-16"
   },
   {
-    "ShipmentCustom": "3034518436",
-    "VehicleKey": "BLJ-907",
-    "Location": "0780-ATE2",
-    "FechaOperacion": "2026-12-16",
-    "EstadoMigracion": "NO MIGRADO",
-    "EstadoConexion": "NO APLICA",
-    "EstadoEntrega": "SIN INFORMACION",
-    "LatitudActual": null,
-    "LongitudActual": null,
-    "FuenteCoordenada": "",
-    "DeliveryStatusRaw": "",
-    "MotivoNoEntrega": "",
-    "MotivoCancelacion": ""
-  },
-  {
     "ShipmentCustom": "3034518483",
     "VehicleKey": "C7K-709",
     "Location": "0780-ATE2",
@@ -8469,21 +8124,6 @@
     "GreenMileRouteDate": "2026-12-16"
   },
   {
-    "ShipmentCustom": "3034524350",
-    "VehicleKey": "CKJ-738",
-    "Location": "0780-ATE2",
-    "FechaOperacion": "2026-12-16",
-    "EstadoMigracion": "NO MIGRADO",
-    "EstadoConexion": "NO APLICA",
-    "EstadoEntrega": "SIN INFORMACION",
-    "LatitudActual": null,
-    "LongitudActual": null,
-    "FuenteCoordenada": "",
-    "DeliveryStatusRaw": "",
-    "MotivoNoEntrega": "",
-    "MotivoCancelacion": ""
-  },
-  {
     "ShipmentCustom": "3034524351",
     "VehicleKey": "F1G-866",
     "Location": "0780-ATE2",
@@ -9060,21 +8700,6 @@
     "GreenMileRouteDate": "2026-12-16"
   },
   {
-    "ShipmentCustom": "3034529426",
-    "VehicleKey": "BLJ-907",
-    "Location": "0780-ATE2",
-    "FechaOperacion": "2026-12-16",
-    "EstadoMigracion": "NO MIGRADO",
-    "EstadoConexion": "NO APLICA",
-    "EstadoEntrega": "SIN INFORMACION",
-    "LatitudActual": null,
-    "LongitudActual": null,
-    "FuenteCoordenada": "",
-    "DeliveryStatusRaw": "",
-    "MotivoNoEntrega": "",
-    "MotivoCancelacion": ""
-  },
-  {
     "ShipmentCustom": "3034530036",
     "VehicleKey": "BMO-778",
     "Location": "0780-ATE2",
@@ -9426,21 +9051,6 @@
     "MotivoCancelacion": ""
   },
   {
-    "ShipmentCustom": "3034531648",
-    "VehicleKey": "CKJ-738",
-    "Location": "0780-ATE2",
-    "FechaOperacion": "2026-12-16",
-    "EstadoMigracion": "NO MIGRADO",
-    "EstadoConexion": "NO APLICA",
-    "EstadoEntrega": "SIN INFORMACION",
-    "LatitudActual": null,
-    "LongitudActual": null,
-    "FuenteCoordenada": "",
-    "DeliveryStatusRaw": "",
-    "MotivoNoEntrega": "",
-    "MotivoCancelacion": ""
-  },
-  {
     "ShipmentCustom": "3034531649",
     "VehicleKey": "CKH-809",
     "Location": "0780-ATE2",
@@ -9457,21 +9067,6 @@
     "GreenMileRouteKey": "CKH-809",
     "GreenMileLocation": "0780-ATE2",
     "GreenMileRouteDate": "2026-12-16"
-  },
-  {
-    "ShipmentCustom": "3034531650",
-    "VehicleKey": "BNY-776",
-    "Location": "0780-ATE2",
-    "FechaOperacion": "2026-12-16",
-    "EstadoMigracion": "NO MIGRADO",
-    "EstadoConexion": "NO APLICA",
-    "EstadoEntrega": "SIN INFORMACION",
-    "LatitudActual": null,
-    "LongitudActual": null,
-    "FuenteCoordenada": "",
-    "DeliveryStatusRaw": "",
-    "MotivoNoEntrega": "",
-    "MotivoCancelacion": ""
   },
   {
     "ShipmentCustom": "3034531651",
@@ -10407,21 +10002,6 @@
     "GreenMileRouteDate": "2026-12-16"
   },
   {
-    "ShipmentCustom": "3034545033",
-    "VehicleKey": "CKJ-738",
-    "Location": "0780-ATE2",
-    "FechaOperacion": "2026-12-16",
-    "EstadoMigracion": "NO MIGRADO",
-    "EstadoConexion": "NO APLICA",
-    "EstadoEntrega": "SIN INFORMACION",
-    "LatitudActual": null,
-    "LongitudActual": null,
-    "FuenteCoordenada": "",
-    "DeliveryStatusRaw": "",
-    "MotivoNoEntrega": "",
-    "MotivoCancelacion": ""
-  },
-  {
     "ShipmentCustom": "3034545035",
     "VehicleKey": "F1U-821",
     "Location": "0780-ATE2",
@@ -10987,21 +10567,6 @@
     "GreenMileRouteKey": "D1M-791",
     "GreenMileLocation": "0780-ATE2",
     "GreenMileRouteDate": "2026-12-16"
-  },
-  {
-    "ShipmentCustom": "3034548798",
-    "VehicleKey": "BLJ-907",
-    "Location": "0780-ATE2",
-    "FechaOperacion": "2026-12-16",
-    "EstadoMigracion": "NO MIGRADO",
-    "EstadoConexion": "NO APLICA",
-    "EstadoEntrega": "SIN INFORMACION",
-    "LatitudActual": null,
-    "LongitudActual": null,
-    "FuenteCoordenada": "",
-    "DeliveryStatusRaw": "",
-    "MotivoNoEntrega": "",
-    "MotivoCancelacion": ""
   },
   {
     "ShipmentCustom": "3034548800",
@@ -11661,36 +11226,6 @@
     "GreenMileRouteDate": "2026-12-16"
   },
   {
-    "ShipmentCustom": "3034551151",
-    "VehicleKey": "CKJ-738",
-    "Location": "0780-ATE2",
-    "FechaOperacion": "2026-12-16",
-    "EstadoMigracion": "NO MIGRADO",
-    "EstadoConexion": "NO APLICA",
-    "EstadoEntrega": "SIN INFORMACION",
-    "LatitudActual": null,
-    "LongitudActual": null,
-    "FuenteCoordenada": "",
-    "DeliveryStatusRaw": "",
-    "MotivoNoEntrega": "",
-    "MotivoCancelacion": ""
-  },
-  {
-    "ShipmentCustom": "3034551152",
-    "VehicleKey": "CKJ-738",
-    "Location": "0780-ATE2",
-    "FechaOperacion": "2026-12-16",
-    "EstadoMigracion": "NO MIGRADO",
-    "EstadoConexion": "NO APLICA",
-    "EstadoEntrega": "SIN INFORMACION",
-    "LatitudActual": null,
-    "LongitudActual": null,
-    "FuenteCoordenada": "",
-    "DeliveryStatusRaw": "",
-    "MotivoNoEntrega": "",
-    "MotivoCancelacion": ""
-  },
-  {
     "ShipmentCustom": "3034551153",
     "VehicleKey": "BPG-854",
     "Location": "0780-ATE2",
@@ -11727,21 +11262,6 @@
     "GreenMileRouteDate": "2026-12-16"
   },
   {
-    "ShipmentCustom": "3034551155",
-    "VehicleKey": "BNY-776",
-    "Location": "0780-ATE2",
-    "FechaOperacion": "2026-12-16",
-    "EstadoMigracion": "NO MIGRADO",
-    "EstadoConexion": "NO APLICA",
-    "EstadoEntrega": "SIN INFORMACION",
-    "LatitudActual": null,
-    "LongitudActual": null,
-    "FuenteCoordenada": "",
-    "DeliveryStatusRaw": "",
-    "MotivoNoEntrega": "",
-    "MotivoCancelacion": ""
-  },
-  {
     "ShipmentCustom": "3034551156",
     "VehicleKey": "F1G-866",
     "Location": "0780-ATE2",
@@ -11776,21 +11296,6 @@
     "GreenMileRouteKey": "BPG-854",
     "GreenMileLocation": "0780-ATE2",
     "GreenMileRouteDate": "2026-12-16"
-  },
-  {
-    "ShipmentCustom": "3034551158",
-    "VehicleKey": "CKJ-738",
-    "Location": "0780-ATE2",
-    "FechaOperacion": "2026-12-16",
-    "EstadoMigracion": "NO MIGRADO",
-    "EstadoConexion": "NO APLICA",
-    "EstadoEntrega": "SIN INFORMACION",
-    "LatitudActual": null,
-    "LongitudActual": null,
-    "FuenteCoordenada": "",
-    "DeliveryStatusRaw": "",
-    "MotivoNoEntrega": "",
-    "MotivoCancelacion": ""
   },
   {
     "ShipmentCustom": "3034551159",
@@ -11847,21 +11352,6 @@
     "GreenMileRouteDate": "2026-12-16"
   },
   {
-    "ShipmentCustom": "3034551162",
-    "VehicleKey": "CKJ-738",
-    "Location": "0780-ATE2",
-    "FechaOperacion": "2026-12-16",
-    "EstadoMigracion": "NO MIGRADO",
-    "EstadoConexion": "NO APLICA",
-    "EstadoEntrega": "SIN INFORMACION",
-    "LatitudActual": null,
-    "LongitudActual": null,
-    "FuenteCoordenada": "",
-    "DeliveryStatusRaw": "",
-    "MotivoNoEntrega": "",
-    "MotivoCancelacion": ""
-  },
-  {
     "ShipmentCustom": "3034551163",
     "VehicleKey": "ALE-907",
     "Location": "0780-ATE2",
@@ -11914,36 +11404,6 @@
     "GreenMileRouteKey": "BHN-735",
     "GreenMileLocation": "0780-ATE2",
     "GreenMileRouteDate": "2026-12-16"
-  },
-  {
-    "ShipmentCustom": "3034551166",
-    "VehicleKey": "BNY-776",
-    "Location": "0780-ATE2",
-    "FechaOperacion": "2026-12-16",
-    "EstadoMigracion": "NO MIGRADO",
-    "EstadoConexion": "NO APLICA",
-    "EstadoEntrega": "SIN INFORMACION",
-    "LatitudActual": null,
-    "LongitudActual": null,
-    "FuenteCoordenada": "",
-    "DeliveryStatusRaw": "",
-    "MotivoNoEntrega": "",
-    "MotivoCancelacion": ""
-  },
-  {
-    "ShipmentCustom": "3034551167",
-    "VehicleKey": "BLJ-907",
-    "Location": "0780-ATE2",
-    "FechaOperacion": "2026-12-16",
-    "EstadoMigracion": "NO MIGRADO",
-    "EstadoConexion": "NO APLICA",
-    "EstadoEntrega": "SIN INFORMACION",
-    "LatitudActual": null,
-    "LongitudActual": null,
-    "FuenteCoordenada": "",
-    "DeliveryStatusRaw": "",
-    "MotivoNoEntrega": "",
-    "MotivoCancelacion": ""
   },
   {
     "ShipmentCustom": "3034551168",
@@ -12034,66 +11494,6 @@
     "GreenMileRouteKey": "ALE-907",
     "GreenMileLocation": "0780-ATE2",
     "GreenMileRouteDate": "2026-12-16"
-  },
-  {
-    "ShipmentCustom": "3034551173",
-    "VehicleKey": "BNY-776",
-    "Location": "0780-ATE2",
-    "FechaOperacion": "2026-12-16",
-    "EstadoMigracion": "NO MIGRADO",
-    "EstadoConexion": "NO APLICA",
-    "EstadoEntrega": "SIN INFORMACION",
-    "LatitudActual": null,
-    "LongitudActual": null,
-    "FuenteCoordenada": "",
-    "DeliveryStatusRaw": "",
-    "MotivoNoEntrega": "",
-    "MotivoCancelacion": ""
-  },
-  {
-    "ShipmentCustom": "3034551174",
-    "VehicleKey": "BNY-776",
-    "Location": "0780-ATE2",
-    "FechaOperacion": "2026-12-16",
-    "EstadoMigracion": "NO MIGRADO",
-    "EstadoConexion": "NO APLICA",
-    "EstadoEntrega": "SIN INFORMACION",
-    "LatitudActual": null,
-    "LongitudActual": null,
-    "FuenteCoordenada": "",
-    "DeliveryStatusRaw": "",
-    "MotivoNoEntrega": "",
-    "MotivoCancelacion": ""
-  },
-  {
-    "ShipmentCustom": "3034551175",
-    "VehicleKey": "CKJ-738",
-    "Location": "0780-ATE2",
-    "FechaOperacion": "2026-12-16",
-    "EstadoMigracion": "NO MIGRADO",
-    "EstadoConexion": "NO APLICA",
-    "EstadoEntrega": "SIN INFORMACION",
-    "LatitudActual": null,
-    "LongitudActual": null,
-    "FuenteCoordenada": "",
-    "DeliveryStatusRaw": "",
-    "MotivoNoEntrega": "",
-    "MotivoCancelacion": ""
-  },
-  {
-    "ShipmentCustom": "3034551176",
-    "VehicleKey": "BNY-776",
-    "Location": "0780-ATE2",
-    "FechaOperacion": "2026-12-16",
-    "EstadoMigracion": "NO MIGRADO",
-    "EstadoConexion": "NO APLICA",
-    "EstadoEntrega": "SIN INFORMACION",
-    "LatitudActual": null,
-    "LongitudActual": null,
-    "FuenteCoordenada": "",
-    "DeliveryStatusRaw": "",
-    "MotivoNoEntrega": "",
-    "MotivoCancelacion": ""
   },
   {
     "ShipmentCustom": "3034551177",
@@ -12690,21 +12090,6 @@
     "GreenMileRouteDate": "2026-12-16"
   },
   {
-    "ShipmentCustom": "3034555171",
-    "VehicleKey": "CKJ-738",
-    "Location": "0780-ATE2",
-    "FechaOperacion": "2026-12-16",
-    "EstadoMigracion": "NO MIGRADO",
-    "EstadoConexion": "NO APLICA",
-    "EstadoEntrega": "SIN INFORMACION",
-    "LatitudActual": null,
-    "LongitudActual": null,
-    "FuenteCoordenada": "",
-    "DeliveryStatusRaw": "",
-    "MotivoNoEntrega": "",
-    "MotivoCancelacion": ""
-  },
-  {
     "ShipmentCustom": "3034555173",
     "VehicleKey": "CKQ-748",
     "Location": "0780-ATE2",
@@ -12736,21 +12121,6 @@
     "GreenMileRouteKey": "B6L-879",
     "GreenMileLocation": "0780-ATE2",
     "GreenMileRouteDate": "2026-12-16"
-  },
-  {
-    "ShipmentCustom": "3034555188",
-    "VehicleKey": "BLJ-907",
-    "Location": "0780-ATE2",
-    "FechaOperacion": "2026-12-16",
-    "EstadoMigracion": "NO MIGRADO",
-    "EstadoConexion": "NO APLICA",
-    "EstadoEntrega": "SIN INFORMACION",
-    "LatitudActual": null,
-    "LongitudActual": null,
-    "FuenteCoordenada": "",
-    "DeliveryStatusRaw": "",
-    "MotivoNoEntrega": "",
-    "MotivoCancelacion": ""
   },
   {
     "ShipmentCustom": "3034555189",
@@ -12805,36 +12175,6 @@
     "GreenMileRouteKey": "BXX-890",
     "GreenMileLocation": "0780-ATE2",
     "GreenMileRouteDate": "2026-12-16"
-  },
-  {
-    "ShipmentCustom": "3034555401",
-    "VehicleKey": "CKJ-738",
-    "Location": "0780-ATE2",
-    "FechaOperacion": "2026-12-16",
-    "EstadoMigracion": "NO MIGRADO",
-    "EstadoConexion": "NO APLICA",
-    "EstadoEntrega": "SIN INFORMACION",
-    "LatitudActual": null,
-    "LongitudActual": null,
-    "FuenteCoordenada": "",
-    "DeliveryStatusRaw": "",
-    "MotivoNoEntrega": "",
-    "MotivoCancelacion": ""
-  },
-  {
-    "ShipmentCustom": "3034555417",
-    "VehicleKey": "CKJ-738",
-    "Location": "0780-ATE2",
-    "FechaOperacion": "2026-12-16",
-    "EstadoMigracion": "NO MIGRADO",
-    "EstadoConexion": "NO APLICA",
-    "EstadoEntrega": "SIN INFORMACION",
-    "LatitudActual": null,
-    "LongitudActual": null,
-    "FuenteCoordenada": "",
-    "DeliveryStatusRaw": "",
-    "MotivoNoEntrega": "",
-    "MotivoCancelacion": ""
   },
   {
     "ShipmentCustom": "3034555472",
@@ -13428,21 +12768,6 @@
     "GreenMileRouteDate": "2026-12-16"
   },
   {
-    "ShipmentCustom": "3034557109",
-    "VehicleKey": "CKJ-738",
-    "Location": "0780-ATE2",
-    "FechaOperacion": "2026-12-16",
-    "EstadoMigracion": "NO MIGRADO",
-    "EstadoConexion": "NO APLICA",
-    "EstadoEntrega": "SIN INFORMACION",
-    "LatitudActual": null,
-    "LongitudActual": null,
-    "FuenteCoordenada": "",
-    "DeliveryStatusRaw": "",
-    "MotivoNoEntrega": "",
-    "MotivoCancelacion": ""
-  },
-  {
     "ShipmentCustom": "3034557120",
     "VehicleKey": "CBH-821",
     "Location": "0374-ATE",
@@ -13852,21 +13177,6 @@
     "GreenMileRouteKey": "BXX-890",
     "GreenMileLocation": "0780-ATE2",
     "GreenMileRouteDate": "2026-12-16"
-  },
-  {
-    "ShipmentCustom": "3034559191",
-    "VehicleKey": "CKJ-738",
-    "Location": "0780-ATE2",
-    "FechaOperacion": "2026-12-16",
-    "EstadoMigracion": "NO MIGRADO",
-    "EstadoConexion": "NO APLICA",
-    "EstadoEntrega": "SIN INFORMACION",
-    "LatitudActual": null,
-    "LongitudActual": null,
-    "FuenteCoordenada": "",
-    "DeliveryStatusRaw": "",
-    "MotivoNoEntrega": "",
-    "MotivoCancelacion": ""
   },
   {
     "ShipmentCustom": "3034559193",
@@ -14656,21 +13966,6 @@
     "GreenMileRouteKey": "F8W-748",
     "GreenMileLocation": "0374-ATE",
     "GreenMileRouteDate": "2026-12-16"
-  },
-  {
-    "ShipmentCustom": "3034560066",
-    "VehicleKey": "BLJ-907",
-    "Location": "0780-ATE2",
-    "FechaOperacion": "2026-12-16",
-    "EstadoMigracion": "NO MIGRADO",
-    "EstadoConexion": "NO APLICA",
-    "EstadoEntrega": "SIN INFORMACION",
-    "LatitudActual": null,
-    "LongitudActual": null,
-    "FuenteCoordenada": "",
-    "DeliveryStatusRaw": "",
-    "MotivoNoEntrega": "",
-    "MotivoCancelacion": ""
   },
   {
     "ShipmentCustom": "3034560070",
@@ -15795,36 +15090,6 @@
     "MotivoCancelacion": ""
   },
   {
-    "ShipmentCustom": "3034567827",
-    "VehicleKey": "CKJ-738",
-    "Location": "0780-ATE2",
-    "FechaOperacion": "2026-12-16",
-    "EstadoMigracion": "NO MIGRADO",
-    "EstadoConexion": "NO APLICA",
-    "EstadoEntrega": "SIN INFORMACION",
-    "LatitudActual": null,
-    "LongitudActual": null,
-    "FuenteCoordenada": "",
-    "DeliveryStatusRaw": "",
-    "MotivoNoEntrega": "",
-    "MotivoCancelacion": ""
-  },
-  {
-    "ShipmentCustom": "3034567828",
-    "VehicleKey": "CKJ-738",
-    "Location": "0780-ATE2",
-    "FechaOperacion": "2026-12-16",
-    "EstadoMigracion": "NO MIGRADO",
-    "EstadoConexion": "NO APLICA",
-    "EstadoEntrega": "SIN INFORMACION",
-    "LatitudActual": null,
-    "LongitudActual": null,
-    "FuenteCoordenada": "",
-    "DeliveryStatusRaw": "",
-    "MotivoNoEntrega": "",
-    "MotivoCancelacion": ""
-  },
-  {
     "ShipmentCustom": "3034567831",
     "VehicleKey": "CML-932",
     "Location": "0780-ATE2",
@@ -16272,21 +15537,6 @@
     "GreenMileRouteDate": "2026-12-16"
   },
   {
-    "ShipmentCustom": "3034569568",
-    "VehicleKey": "BLJ-907",
-    "Location": "0780-ATE2",
-    "FechaOperacion": "2026-12-16",
-    "EstadoMigracion": "NO MIGRADO",
-    "EstadoConexion": "NO APLICA",
-    "EstadoEntrega": "SIN INFORMACION",
-    "LatitudActual": null,
-    "LongitudActual": null,
-    "FuenteCoordenada": "",
-    "DeliveryStatusRaw": "",
-    "MotivoNoEntrega": "",
-    "MotivoCancelacion": ""
-  },
-  {
     "ShipmentCustom": "3034569571",
     "VehicleKey": "CKQ-748",
     "Location": "0780-ATE2",
@@ -16644,21 +15894,6 @@
     "GreenMileRouteDate": "2026-12-16"
   },
   {
-    "ShipmentCustom": "3034570566",
-    "VehicleKey": "BLJ-907",
-    "Location": "0780-ATE2",
-    "FechaOperacion": "2026-12-16",
-    "EstadoMigracion": "NO MIGRADO",
-    "EstadoConexion": "NO APLICA",
-    "EstadoEntrega": "SIN INFORMACION",
-    "LatitudActual": null,
-    "LongitudActual": null,
-    "FuenteCoordenada": "",
-    "DeliveryStatusRaw": "",
-    "MotivoNoEntrega": "",
-    "MotivoCancelacion": ""
-  },
-  {
     "ShipmentCustom": "3034570589",
     "VehicleKey": "CFO-873",
     "Location": "0780-ATE2",
@@ -16711,21 +15946,6 @@
     "GreenMileRouteKey": "ALE-907",
     "GreenMileLocation": "0780-ATE2",
     "GreenMileRouteDate": "2026-12-16"
-  },
-  {
-    "ShipmentCustom": "3034570851",
-    "VehicleKey": "BLJ-907",
-    "Location": "0780-ATE2",
-    "FechaOperacion": "2026-12-16",
-    "EstadoMigracion": "NO MIGRADO",
-    "EstadoConexion": "NO APLICA",
-    "EstadoEntrega": "SIN INFORMACION",
-    "LatitudActual": null,
-    "LongitudActual": null,
-    "FuenteCoordenada": "",
-    "DeliveryStatusRaw": "",
-    "MotivoNoEntrega": "",
-    "MotivoCancelacion": ""
   },
   {
     "ShipmentCustom": "3034570870",
@@ -16944,21 +16164,6 @@
     "GreenMileRouteDate": "2026-12-16"
   },
   {
-    "ShipmentCustom": "3034571646",
-    "VehicleKey": "BNY-776",
-    "Location": "0780-ATE2",
-    "FechaOperacion": "2026-12-16",
-    "EstadoMigracion": "NO MIGRADO",
-    "EstadoConexion": "NO APLICA",
-    "EstadoEntrega": "SIN INFORMACION",
-    "LatitudActual": null,
-    "LongitudActual": null,
-    "FuenteCoordenada": "",
-    "DeliveryStatusRaw": "",
-    "MotivoNoEntrega": "",
-    "MotivoCancelacion": ""
-  },
-  {
     "ShipmentCustom": "3034571647",
     "VehicleKey": "CEX-832",
     "Location": "0780-ATE2",
@@ -16975,21 +16180,6 @@
     "GreenMileRouteKey": "CEX-832",
     "GreenMileLocation": "0780-ATE2",
     "GreenMileRouteDate": "2026-12-16"
-  },
-  {
-    "ShipmentCustom": "3034571649",
-    "VehicleKey": "BNY-776",
-    "Location": "0780-ATE2",
-    "FechaOperacion": "2026-12-16",
-    "EstadoMigracion": "NO MIGRADO",
-    "EstadoConexion": "NO APLICA",
-    "EstadoEntrega": "SIN INFORMACION",
-    "LatitudActual": null,
-    "LongitudActual": null,
-    "FuenteCoordenada": "",
-    "DeliveryStatusRaw": "",
-    "MotivoNoEntrega": "",
-    "MotivoCancelacion": ""
   },
   {
     "ShipmentCustom": "3034571667",
@@ -17272,21 +16462,6 @@
     "GreenMileRouteKey": "CFO-873",
     "GreenMileLocation": "0780-ATE2",
     "GreenMileRouteDate": "2026-12-16"
-  },
-  {
-    "ShipmentCustom": "3034572323",
-    "VehicleKey": "BLJ-907",
-    "Location": "0780-ATE2",
-    "FechaOperacion": "2026-12-16",
-    "EstadoMigracion": "NO MIGRADO",
-    "EstadoConexion": "NO APLICA",
-    "EstadoEntrega": "SIN INFORMACION",
-    "LatitudActual": null,
-    "LongitudActual": null,
-    "FuenteCoordenada": "",
-    "DeliveryStatusRaw": "",
-    "MotivoNoEntrega": "",
-    "MotivoCancelacion": ""
   },
   {
     "ShipmentCustom": "3034572324",
@@ -17607,21 +16782,6 @@
     "GreenMileRouteDate": "2026-12-16"
   },
   {
-    "ShipmentCustom": "3034573916",
-    "VehicleKey": "BLJ-907",
-    "Location": "0780-ATE2",
-    "FechaOperacion": "2026-12-16",
-    "EstadoMigracion": "NO MIGRADO",
-    "EstadoConexion": "NO APLICA",
-    "EstadoEntrega": "SIN INFORMACION",
-    "LatitudActual": null,
-    "LongitudActual": null,
-    "FuenteCoordenada": "",
-    "DeliveryStatusRaw": "",
-    "MotivoNoEntrega": "",
-    "MotivoCancelacion": ""
-  },
-  {
     "ShipmentCustom": "3034573940",
     "VehicleKey": "CBH-821",
     "Location": "0780-ATE2",
@@ -17798,21 +16958,6 @@
   {
     "ShipmentCustom": "3034574170",
     "VehicleKey": "CKQ-748",
-    "Location": "0780-ATE2",
-    "FechaOperacion": "2026-12-16",
-    "EstadoMigracion": "NO MIGRADO",
-    "EstadoConexion": "NO APLICA",
-    "EstadoEntrega": "SIN INFORMACION",
-    "LatitudActual": null,
-    "LongitudActual": null,
-    "FuenteCoordenada": "",
-    "DeliveryStatusRaw": "",
-    "MotivoNoEntrega": "",
-    "MotivoCancelacion": ""
-  },
-  {
-    "ShipmentCustom": "3034574180",
-    "VehicleKey": "CKJ-738",
     "Location": "0780-ATE2",
     "FechaOperacion": "2026-12-16",
     "EstadoMigracion": "NO MIGRADO",
@@ -18042,21 +17187,6 @@
     "GreenMileRouteDate": "2026-12-16"
   },
   {
-    "ShipmentCustom": "3034575734",
-    "VehicleKey": "BLJ-907",
-    "Location": "0780-ATE2",
-    "FechaOperacion": "2026-12-16",
-    "EstadoMigracion": "NO MIGRADO",
-    "EstadoConexion": "NO APLICA",
-    "EstadoEntrega": "SIN INFORMACION",
-    "LatitudActual": null,
-    "LongitudActual": null,
-    "FuenteCoordenada": "",
-    "DeliveryStatusRaw": "",
-    "MotivoNoEntrega": "",
-    "MotivoCancelacion": ""
-  },
-  {
     "ShipmentCustom": "3034575746",
     "VehicleKey": "D1P-751",
     "Location": "0780-ATE2",
@@ -18127,21 +17257,6 @@
     "GreenMileRouteKey": "F8X-899",
     "GreenMileLocation": "0780-ATE2",
     "GreenMileRouteDate": "2026-12-16"
-  },
-  {
-    "ShipmentCustom": "3034575766",
-    "VehicleKey": "BNY-776",
-    "Location": "0780-ATE2",
-    "FechaOperacion": "2026-12-16",
-    "EstadoMigracion": "NO MIGRADO",
-    "EstadoConexion": "NO APLICA",
-    "EstadoEntrega": "SIN INFORMACION",
-    "LatitudActual": null,
-    "LongitudActual": null,
-    "FuenteCoordenada": "",
-    "DeliveryStatusRaw": "",
-    "MotivoNoEntrega": "",
-    "MotivoCancelacion": ""
   },
   {
     "ShipmentCustom": "3034575834",
@@ -18591,21 +17706,6 @@
     "GreenMileRouteDate": "2026-12-16"
   },
   {
-    "ShipmentCustom": "3034577159",
-    "VehicleKey": "BLJ-907",
-    "Location": "0780-ATE2",
-    "FechaOperacion": "2026-12-16",
-    "EstadoMigracion": "NO MIGRADO",
-    "EstadoConexion": "NO APLICA",
-    "EstadoEntrega": "SIN INFORMACION",
-    "LatitudActual": null,
-    "LongitudActual": null,
-    "FuenteCoordenada": "",
-    "DeliveryStatusRaw": "",
-    "MotivoNoEntrega": "",
-    "MotivoCancelacion": ""
-  },
-  {
     "ShipmentCustom": "3034577161",
     "VehicleKey": "BHN-735",
     "Location": "0780-ATE2",
@@ -18838,21 +17938,6 @@
     "GreenMileRouteKey": "C2H-866",
     "GreenMileLocation": "0780-ATE2",
     "GreenMileRouteDate": "2026-12-16"
-  },
-  {
-    "ShipmentCustom": "3034577993",
-    "VehicleKey": "CKJ-738",
-    "Location": "0780-ATE2",
-    "FechaOperacion": "2026-12-16",
-    "EstadoMigracion": "NO MIGRADO",
-    "EstadoConexion": "NO APLICA",
-    "EstadoEntrega": "SIN INFORMACION",
-    "LatitudActual": null,
-    "LongitudActual": null,
-    "FuenteCoordenada": "",
-    "DeliveryStatusRaw": "",
-    "MotivoNoEntrega": "",
-    "MotivoCancelacion": ""
   },
   {
     "ShipmentCustom": "3034578004",
@@ -19143,21 +18228,6 @@
     "GreenMileRouteDate": "2026-12-16"
   },
   {
-    "ShipmentCustom": "3034578598",
-    "VehicleKey": "CKJ-738",
-    "Location": "0780-ATE2",
-    "FechaOperacion": "2026-12-16",
-    "EstadoMigracion": "NO MIGRADO",
-    "EstadoConexion": "NO APLICA",
-    "EstadoEntrega": "SIN INFORMACION",
-    "LatitudActual": null,
-    "LongitudActual": null,
-    "FuenteCoordenada": "",
-    "DeliveryStatusRaw": "",
-    "MotivoNoEntrega": "",
-    "MotivoCancelacion": ""
-  },
-  {
     "ShipmentCustom": "3034578697",
     "VehicleKey": "AZX-935",
     "Location": "0780-ATE2",
@@ -19174,21 +18244,6 @@
     "GreenMileRouteKey": "AZX-935",
     "GreenMileLocation": "0780-ATE2",
     "GreenMileRouteDate": "2026-12-16"
-  },
-  {
-    "ShipmentCustom": "3034578721",
-    "VehicleKey": "CKJ-738",
-    "Location": "0780-ATE2",
-    "FechaOperacion": "2026-12-16",
-    "EstadoMigracion": "NO MIGRADO",
-    "EstadoConexion": "NO APLICA",
-    "EstadoEntrega": "SIN INFORMACION",
-    "LatitudActual": null,
-    "LongitudActual": null,
-    "FuenteCoordenada": "",
-    "DeliveryStatusRaw": "",
-    "MotivoNoEntrega": "",
-    "MotivoCancelacion": ""
   },
   {
     "ShipmentCustom": "3034578754",
@@ -19920,36 +18975,6 @@
     "GreenMileRouteDate": "2026-12-16"
   },
   {
-    "ShipmentCustom": "3034580423",
-    "VehicleKey": "BNY-776",
-    "Location": "0780-ATE2",
-    "FechaOperacion": "2026-12-16",
-    "EstadoMigracion": "NO MIGRADO",
-    "EstadoConexion": "NO APLICA",
-    "EstadoEntrega": "SIN INFORMACION",
-    "LatitudActual": null,
-    "LongitudActual": null,
-    "FuenteCoordenada": "",
-    "DeliveryStatusRaw": "",
-    "MotivoNoEntrega": "",
-    "MotivoCancelacion": ""
-  },
-  {
-    "ShipmentCustom": "3034580424",
-    "VehicleKey": "CKJ-738",
-    "Location": "0780-ATE2",
-    "FechaOperacion": "2026-12-16",
-    "EstadoMigracion": "NO MIGRADO",
-    "EstadoConexion": "NO APLICA",
-    "EstadoEntrega": "SIN INFORMACION",
-    "LatitudActual": null,
-    "LongitudActual": null,
-    "FuenteCoordenada": "",
-    "DeliveryStatusRaw": "",
-    "MotivoNoEntrega": "",
-    "MotivoCancelacion": ""
-  },
-  {
     "ShipmentCustom": "3034580425",
     "VehicleKey": "F1G-866",
     "Location": "0780-ATE2",
@@ -20254,21 +19279,6 @@
     "GreenMileRouteKey": "CHQ-902",
     "GreenMileLocation": "0780-ATE2",
     "GreenMileRouteDate": "2026-12-16"
-  },
-  {
-    "ShipmentCustom": "3034580670",
-    "VehicleKey": "BLJ-907",
-    "Location": "0780-ATE2",
-    "FechaOperacion": "2026-12-16",
-    "EstadoMigracion": "NO MIGRADO",
-    "EstadoConexion": "NO APLICA",
-    "EstadoEntrega": "SIN INFORMACION",
-    "LatitudActual": null,
-    "LongitudActual": null,
-    "FuenteCoordenada": "",
-    "DeliveryStatusRaw": "",
-    "MotivoNoEntrega": "",
-    "MotivoCancelacion": ""
   },
   {
     "ShipmentCustom": "3034580681",
@@ -20862,21 +19872,6 @@
     "GreenMileRouteDate": "2026-12-16"
   },
   {
-    "ShipmentCustom": "3034581766",
-    "VehicleKey": "BNY-776",
-    "Location": "0780-ATE2",
-    "FechaOperacion": "2026-12-16",
-    "EstadoMigracion": "NO MIGRADO",
-    "EstadoConexion": "NO APLICA",
-    "EstadoEntrega": "SIN INFORMACION",
-    "LatitudActual": null,
-    "LongitudActual": null,
-    "FuenteCoordenada": "",
-    "DeliveryStatusRaw": "",
-    "MotivoNoEntrega": "",
-    "MotivoCancelacion": ""
-  },
-  {
     "ShipmentCustom": "3034581767",
     "VehicleKey": "C2H-866",
     "Location": "0780-ATE2",
@@ -21018,36 +20013,6 @@
     "MotivoCancelacion": ""
   },
   {
-    "ShipmentCustom": "3034582037",
-    "VehicleKey": "BNY-776",
-    "Location": "0780-ATE2",
-    "FechaOperacion": "2026-12-16",
-    "EstadoMigracion": "NO MIGRADO",
-    "EstadoConexion": "NO APLICA",
-    "EstadoEntrega": "SIN INFORMACION",
-    "LatitudActual": null,
-    "LongitudActual": null,
-    "FuenteCoordenada": "",
-    "DeliveryStatusRaw": "",
-    "MotivoNoEntrega": "",
-    "MotivoCancelacion": ""
-  },
-  {
-    "ShipmentCustom": "3034582064",
-    "VehicleKey": "BNY-776",
-    "Location": "0780-ATE2",
-    "FechaOperacion": "2026-12-16",
-    "EstadoMigracion": "NO MIGRADO",
-    "EstadoConexion": "NO APLICA",
-    "EstadoEntrega": "SIN INFORMACION",
-    "LatitudActual": null,
-    "LongitudActual": null,
-    "FuenteCoordenada": "",
-    "DeliveryStatusRaw": "",
-    "MotivoNoEntrega": "",
-    "MotivoCancelacion": ""
-  },
-  {
     "ShipmentCustom": "3034582085",
     "VehicleKey": "BPG-854",
     "Location": "0780-ATE2",
@@ -21064,21 +20029,6 @@
     "GreenMileRouteKey": "BPG-854",
     "GreenMileLocation": "0780-ATE2",
     "GreenMileRouteDate": "2026-12-16"
-  },
-  {
-    "ShipmentCustom": "3034582095",
-    "VehicleKey": "BNY-776",
-    "Location": "0780-ATE2",
-    "FechaOperacion": "2026-12-16",
-    "EstadoMigracion": "NO MIGRADO",
-    "EstadoConexion": "NO APLICA",
-    "EstadoEntrega": "SIN INFORMACION",
-    "LatitudActual": null,
-    "LongitudActual": null,
-    "FuenteCoordenada": "",
-    "DeliveryStatusRaw": "",
-    "MotivoNoEntrega": "",
-    "MotivoCancelacion": ""
   },
   {
     "ShipmentCustom": "3034582124",
@@ -21225,21 +20175,6 @@
     "GreenMileRouteDate": "2026-12-16"
   },
   {
-    "ShipmentCustom": "3034582301",
-    "VehicleKey": "BLJ-907",
-    "Location": "0780-ATE2",
-    "FechaOperacion": "2026-12-16",
-    "EstadoMigracion": "NO MIGRADO",
-    "EstadoConexion": "NO APLICA",
-    "EstadoEntrega": "SIN INFORMACION",
-    "LatitudActual": null,
-    "LongitudActual": null,
-    "FuenteCoordenada": "",
-    "DeliveryStatusRaw": "",
-    "MotivoNoEntrega": "",
-    "MotivoCancelacion": ""
-  },
-  {
     "ShipmentCustom": "3034582321",
     "VehicleKey": "BMO-778",
     "Location": "0780-ATE2",
@@ -21366,21 +20301,6 @@
     "GreenMileRouteDate": "2026-12-16"
   },
   {
-    "ShipmentCustom": "3034582493",
-    "VehicleKey": "CKJ-738",
-    "Location": "0780-ATE2",
-    "FechaOperacion": "2026-12-16",
-    "EstadoMigracion": "NO MIGRADO",
-    "EstadoConexion": "NO APLICA",
-    "EstadoEntrega": "SIN INFORMACION",
-    "LatitudActual": null,
-    "LongitudActual": null,
-    "FuenteCoordenada": "",
-    "DeliveryStatusRaw": "",
-    "MotivoNoEntrega": "",
-    "MotivoCancelacion": ""
-  },
-  {
     "ShipmentCustom": "3034582631",
     "VehicleKey": "B6L-879",
     "Location": "0780-ATE2",
@@ -21505,36 +20425,6 @@
     "GreenMileRouteKey": "AZD-758",
     "GreenMileLocation": "0780-ATE2",
     "GreenMileRouteDate": "2026-12-16"
-  },
-  {
-    "ShipmentCustom": "3034583150",
-    "VehicleKey": "BLJ-907",
-    "Location": "0780-ATE2",
-    "FechaOperacion": "2026-12-16",
-    "EstadoMigracion": "NO MIGRADO",
-    "EstadoConexion": "NO APLICA",
-    "EstadoEntrega": "SIN INFORMACION",
-    "LatitudActual": null,
-    "LongitudActual": null,
-    "FuenteCoordenada": "",
-    "DeliveryStatusRaw": "",
-    "MotivoNoEntrega": "",
-    "MotivoCancelacion": ""
-  },
-  {
-    "ShipmentCustom": "3034583153",
-    "VehicleKey": "CKJ-738",
-    "Location": "0780-ATE2",
-    "FechaOperacion": "2026-12-16",
-    "EstadoMigracion": "NO MIGRADO",
-    "EstadoConexion": "NO APLICA",
-    "EstadoEntrega": "SIN INFORMACION",
-    "LatitudActual": null,
-    "LongitudActual": null,
-    "FuenteCoordenada": "",
-    "DeliveryStatusRaw": "",
-    "MotivoNoEntrega": "",
-    "MotivoCancelacion": ""
   },
   {
     "ShipmentCustom": "3034583242",
@@ -22215,21 +21105,6 @@
     "GreenMileRouteDate": "2026-12-16"
   },
   {
-    "ShipmentCustom": "3034584836",
-    "VehicleKey": "BNY-776",
-    "Location": "0780-ATE2",
-    "FechaOperacion": "2026-12-16",
-    "EstadoMigracion": "NO MIGRADO",
-    "EstadoConexion": "NO APLICA",
-    "EstadoEntrega": "SIN INFORMACION",
-    "LatitudActual": null,
-    "LongitudActual": null,
-    "FuenteCoordenada": "",
-    "DeliveryStatusRaw": "",
-    "MotivoNoEntrega": "",
-    "MotivoCancelacion": ""
-  },
-  {
     "ShipmentCustom": "3034584850",
     "VehicleKey": "CKH-809",
     "Location": "0780-ATE2",
@@ -22315,21 +21190,6 @@
     "GreenMileRouteKey": "CBK-791",
     "GreenMileLocation": "0780-ATE2",
     "GreenMileRouteDate": "2026-12-16"
-  },
-  {
-    "ShipmentCustom": "3034585354",
-    "VehicleKey": "BNY-776",
-    "Location": "0780-ATE2",
-    "FechaOperacion": "2026-12-16",
-    "EstadoMigracion": "NO MIGRADO",
-    "EstadoConexion": "NO APLICA",
-    "EstadoEntrega": "SIN INFORMACION",
-    "LatitudActual": null,
-    "LongitudActual": null,
-    "FuenteCoordenada": "",
-    "DeliveryStatusRaw": "",
-    "MotivoNoEntrega": "",
-    "MotivoCancelacion": ""
   },
   {
     "ShipmentCustom": "3034585384",
@@ -22458,21 +21318,6 @@
     "GreenMileRouteDate": "2026-12-16"
   },
   {
-    "ShipmentCustom": "3034585647",
-    "VehicleKey": "BLJ-907",
-    "Location": "0780-ATE2",
-    "FechaOperacion": "2026-12-16",
-    "EstadoMigracion": "NO MIGRADO",
-    "EstadoConexion": "NO APLICA",
-    "EstadoEntrega": "SIN INFORMACION",
-    "LatitudActual": null,
-    "LongitudActual": null,
-    "FuenteCoordenada": "",
-    "DeliveryStatusRaw": "",
-    "MotivoNoEntrega": "",
-    "MotivoCancelacion": ""
-  },
-  {
     "ShipmentCustom": "3034585648",
     "VehicleKey": "BMO-778",
     "Location": "0780-ATE2",
@@ -22527,21 +21372,6 @@
     "GreenMileRouteDate": "2026-12-16"
   },
   {
-    "ShipmentCustom": "3034585654",
-    "VehicleKey": "CKJ-738",
-    "Location": "0780-ATE2",
-    "FechaOperacion": "2026-12-16",
-    "EstadoMigracion": "NO MIGRADO",
-    "EstadoConexion": "NO APLICA",
-    "EstadoEntrega": "SIN INFORMACION",
-    "LatitudActual": null,
-    "LongitudActual": null,
-    "FuenteCoordenada": "",
-    "DeliveryStatusRaw": "",
-    "MotivoNoEntrega": "",
-    "MotivoCancelacion": ""
-  },
-  {
     "ShipmentCustom": "3034585666",
     "VehicleKey": "F8X-899",
     "Location": "0780-ATE2",
@@ -22594,21 +21424,6 @@
     "GreenMileRouteKey": "BFY-769",
     "GreenMileLocation": "0780-ATE2",
     "GreenMileRouteDate": "2026-12-16"
-  },
-  {
-    "ShipmentCustom": "3034585685",
-    "VehicleKey": "BLJ-907",
-    "Location": "0780-ATE2",
-    "FechaOperacion": "2026-12-16",
-    "EstadoMigracion": "NO MIGRADO",
-    "EstadoConexion": "NO APLICA",
-    "EstadoEntrega": "SIN INFORMACION",
-    "LatitudActual": null,
-    "LongitudActual": null,
-    "FuenteCoordenada": "",
-    "DeliveryStatusRaw": "",
-    "MotivoNoEntrega": "",
-    "MotivoCancelacion": ""
   },
   {
     "ShipmentCustom": "3034585708",
@@ -23076,21 +21891,6 @@
     "GreenMileRouteDate": "2026-12-16"
   },
   {
-    "ShipmentCustom": "3034586425",
-    "VehicleKey": "BNY-776",
-    "Location": "0780-ATE2",
-    "FechaOperacion": "2026-12-16",
-    "EstadoMigracion": "NO MIGRADO",
-    "EstadoConexion": "NO APLICA",
-    "EstadoEntrega": "SIN INFORMACION",
-    "LatitudActual": null,
-    "LongitudActual": null,
-    "FuenteCoordenada": "",
-    "DeliveryStatusRaw": "",
-    "MotivoNoEntrega": "",
-    "MotivoCancelacion": ""
-  },
-  {
     "ShipmentCustom": "3034586426",
     "VehicleKey": "D1P-751",
     "Location": "0780-ATE2",
@@ -23147,36 +21947,6 @@
   {
     "ShipmentCustom": "3034586429",
     "VehicleKey": "CKQ-748",
-    "Location": "0780-ATE2",
-    "FechaOperacion": "2026-12-16",
-    "EstadoMigracion": "NO MIGRADO",
-    "EstadoConexion": "NO APLICA",
-    "EstadoEntrega": "SIN INFORMACION",
-    "LatitudActual": null,
-    "LongitudActual": null,
-    "FuenteCoordenada": "",
-    "DeliveryStatusRaw": "",
-    "MotivoNoEntrega": "",
-    "MotivoCancelacion": ""
-  },
-  {
-    "ShipmentCustom": "3034586430",
-    "VehicleKey": "BNY-776",
-    "Location": "0780-ATE2",
-    "FechaOperacion": "2026-12-16",
-    "EstadoMigracion": "NO MIGRADO",
-    "EstadoConexion": "NO APLICA",
-    "EstadoEntrega": "SIN INFORMACION",
-    "LatitudActual": null,
-    "LongitudActual": null,
-    "FuenteCoordenada": "",
-    "DeliveryStatusRaw": "",
-    "MotivoNoEntrega": "",
-    "MotivoCancelacion": ""
-  },
-  {
-    "ShipmentCustom": "3034586431",
-    "VehicleKey": "BNY-776",
     "Location": "0780-ATE2",
     "FechaOperacion": "2026-12-16",
     "EstadoMigracion": "NO MIGRADO",
@@ -23868,21 +22638,6 @@
     "GreenMileRouteDate": "2026-12-16"
   },
   {
-    "ShipmentCustom": "3034587460",
-    "VehicleKey": "BLJ-907",
-    "Location": "0780-ATE2",
-    "FechaOperacion": "2026-12-16",
-    "EstadoMigracion": "NO MIGRADO",
-    "EstadoConexion": "NO APLICA",
-    "EstadoEntrega": "SIN INFORMACION",
-    "LatitudActual": null,
-    "LongitudActual": null,
-    "FuenteCoordenada": "",
-    "DeliveryStatusRaw": "",
-    "MotivoNoEntrega": "",
-    "MotivoCancelacion": ""
-  },
-  {
     "ShipmentCustom": "3034588017",
     "VehicleKey": "BXX-890",
     "Location": "0780-ATE2",
@@ -24330,21 +23085,6 @@
     "GreenMileRouteDate": "2026-12-16"
   },
   {
-    "ShipmentCustom": "3034588876",
-    "VehicleKey": "BLJ-907",
-    "Location": "0780-ATE2",
-    "FechaOperacion": "2026-12-16",
-    "EstadoMigracion": "NO MIGRADO",
-    "EstadoConexion": "NO APLICA",
-    "EstadoEntrega": "SIN INFORMACION",
-    "LatitudActual": null,
-    "LongitudActual": null,
-    "FuenteCoordenada": "",
-    "DeliveryStatusRaw": "",
-    "MotivoNoEntrega": "",
-    "MotivoCancelacion": ""
-  },
-  {
     "ShipmentCustom": "3034588895",
     "VehicleKey": "F1U-821",
     "Location": "0780-ATE2",
@@ -24543,21 +23283,6 @@
     "GreenMileRouteDate": "2026-12-16"
   },
   {
-    "ShipmentCustom": "3034589218",
-    "VehicleKey": "BLJ-907",
-    "Location": "0780-ATE2",
-    "FechaOperacion": "2026-12-16",
-    "EstadoMigracion": "NO MIGRADO",
-    "EstadoConexion": "NO APLICA",
-    "EstadoEntrega": "SIN INFORMACION",
-    "LatitudActual": null,
-    "LongitudActual": null,
-    "FuenteCoordenada": "",
-    "DeliveryStatusRaw": "",
-    "MotivoNoEntrega": "",
-    "MotivoCancelacion": ""
-  },
-  {
     "ShipmentCustom": "3034589224",
     "VehicleKey": "C2H-866",
     "Location": "0780-ATE2",
@@ -24592,36 +23317,6 @@
     "GreenMileRouteKey": "BPG-854",
     "GreenMileLocation": "0780-ATE2",
     "GreenMileRouteDate": "2026-12-16"
-  },
-  {
-    "ShipmentCustom": "3034589240",
-    "VehicleKey": "CKJ-738",
-    "Location": "0780-ATE2",
-    "FechaOperacion": "2026-12-16",
-    "EstadoMigracion": "NO MIGRADO",
-    "EstadoConexion": "NO APLICA",
-    "EstadoEntrega": "SIN INFORMACION",
-    "LatitudActual": null,
-    "LongitudActual": null,
-    "FuenteCoordenada": "",
-    "DeliveryStatusRaw": "",
-    "MotivoNoEntrega": "",
-    "MotivoCancelacion": ""
-  },
-  {
-    "ShipmentCustom": "3034589746",
-    "VehicleKey": "BNY-776",
-    "Location": "0780-ATE2",
-    "FechaOperacion": "2026-12-16",
-    "EstadoMigracion": "NO MIGRADO",
-    "EstadoConexion": "NO APLICA",
-    "EstadoEntrega": "SIN INFORMACION",
-    "LatitudActual": null,
-    "LongitudActual": null,
-    "FuenteCoordenada": "",
-    "DeliveryStatusRaw": "",
-    "MotivoNoEntrega": "",
-    "MotivoCancelacion": ""
   },
   {
     "ShipmentCustom": "3034589919",
@@ -24928,21 +23623,6 @@
     "GreenMileRouteKey": "CKH-809",
     "GreenMileLocation": "0780-ATE2",
     "GreenMileRouteDate": "2026-12-16"
-  },
-  {
-    "ShipmentCustom": "3034590922",
-    "VehicleKey": "BNY-776",
-    "Location": "0780-ATE2",
-    "FechaOperacion": "2026-12-16",
-    "EstadoMigracion": "NO MIGRADO",
-    "EstadoConexion": "NO APLICA",
-    "EstadoEntrega": "SIN INFORMACION",
-    "LatitudActual": null,
-    "LongitudActual": null,
-    "FuenteCoordenada": "",
-    "DeliveryStatusRaw": "",
-    "MotivoNoEntrega": "",
-    "MotivoCancelacion": ""
   },
   {
     "ShipmentCustom": "3034590928",
@@ -25305,21 +23985,6 @@
     "GreenMileRouteDate": "2026-12-16"
   },
   {
-    "ShipmentCustom": "3034590979",
-    "VehicleKey": "BNY-776",
-    "Location": "0780-ATE2",
-    "FechaOperacion": "2026-12-16",
-    "EstadoMigracion": "NO MIGRADO",
-    "EstadoConexion": "NO APLICA",
-    "EstadoEntrega": "SIN INFORMACION",
-    "LatitudActual": null,
-    "LongitudActual": null,
-    "FuenteCoordenada": "",
-    "DeliveryStatusRaw": "",
-    "MotivoNoEntrega": "",
-    "MotivoCancelacion": ""
-  },
-  {
     "ShipmentCustom": "3034590980",
     "VehicleKey": "BHN-735",
     "Location": "0780-ATE2",
@@ -25336,21 +24001,6 @@
     "GreenMileRouteKey": "BHN-735",
     "GreenMileLocation": "0780-ATE2",
     "GreenMileRouteDate": "2026-12-16"
-  },
-  {
-    "ShipmentCustom": "3034590981",
-    "VehicleKey": "BNY-776",
-    "Location": "0780-ATE2",
-    "FechaOperacion": "2026-12-16",
-    "EstadoMigracion": "NO MIGRADO",
-    "EstadoConexion": "NO APLICA",
-    "EstadoEntrega": "SIN INFORMACION",
-    "LatitudActual": null,
-    "LongitudActual": null,
-    "FuenteCoordenada": "",
-    "DeliveryStatusRaw": "",
-    "MotivoNoEntrega": "",
-    "MotivoCancelacion": ""
   },
   {
     "ShipmentCustom": "3034590987",
@@ -25743,21 +24393,6 @@
     "GreenMileRouteDate": "2026-12-16"
   },
   {
-    "ShipmentCustom": "3034591429",
-    "VehicleKey": "CKJ-738",
-    "Location": "0780-ATE2",
-    "FechaOperacion": "2026-12-16",
-    "EstadoMigracion": "NO MIGRADO",
-    "EstadoConexion": "NO APLICA",
-    "EstadoEntrega": "SIN INFORMACION",
-    "LatitudActual": null,
-    "LongitudActual": null,
-    "FuenteCoordenada": "",
-    "DeliveryStatusRaw": "",
-    "MotivoNoEntrega": "",
-    "MotivoCancelacion": ""
-  },
-  {
     "ShipmentCustom": "3034591448",
     "VehicleKey": "BFY-769",
     "Location": "0780-ATE2",
@@ -25900,21 +24535,6 @@
     "GreenMileRouteKey": "D1P-751",
     "GreenMileLocation": "0780-ATE2",
     "GreenMileRouteDate": "2026-12-16"
-  },
-  {
-    "ShipmentCustom": "3034591834",
-    "VehicleKey": "BLJ-907",
-    "Location": "0780-ATE2",
-    "FechaOperacion": "2026-12-16",
-    "EstadoMigracion": "NO MIGRADO",
-    "EstadoConexion": "NO APLICA",
-    "EstadoEntrega": "SIN INFORMACION",
-    "LatitudActual": null,
-    "LongitudActual": null,
-    "FuenteCoordenada": "",
-    "DeliveryStatusRaw": "",
-    "MotivoNoEntrega": "",
-    "MotivoCancelacion": ""
   },
   {
     "ShipmentCustom": "3034591835",
@@ -26310,21 +24930,6 @@
     "GreenMileRouteDate": "2026-12-16"
   },
   {
-    "ShipmentCustom": "3034593042",
-    "VehicleKey": "CKJ-738",
-    "Location": "0780-ATE2",
-    "FechaOperacion": "2026-12-16",
-    "EstadoMigracion": "NO MIGRADO",
-    "EstadoConexion": "NO APLICA",
-    "EstadoEntrega": "SIN INFORMACION",
-    "LatitudActual": null,
-    "LongitudActual": null,
-    "FuenteCoordenada": "",
-    "DeliveryStatusRaw": "",
-    "MotivoNoEntrega": "",
-    "MotivoCancelacion": ""
-  },
-  {
     "ShipmentCustom": "3034593052",
     "VehicleKey": "AZD-758",
     "Location": "0780-ATE2",
@@ -26469,21 +25074,6 @@
     "GreenMileRouteDate": "2026-12-16"
   },
   {
-    "ShipmentCustom": "3034593280",
-    "VehicleKey": "BLJ-907",
-    "Location": "0780-ATE2",
-    "FechaOperacion": "2026-12-16",
-    "EstadoMigracion": "NO MIGRADO",
-    "EstadoConexion": "NO APLICA",
-    "EstadoEntrega": "SIN INFORMACION",
-    "LatitudActual": null,
-    "LongitudActual": null,
-    "FuenteCoordenada": "",
-    "DeliveryStatusRaw": "",
-    "MotivoNoEntrega": "",
-    "MotivoCancelacion": ""
-  },
-  {
     "ShipmentCustom": "3034593329",
     "VehicleKey": "CBK-791",
     "Location": "0780-ATE2",
@@ -26569,21 +25159,6 @@
     "GreenMileRouteKey": "ALE-907",
     "GreenMileLocation": "0780-ATE2",
     "GreenMileRouteDate": "2026-12-16"
-  },
-  {
-    "ShipmentCustom": "3034593459",
-    "VehicleKey": "CKJ-738",
-    "Location": "0780-ATE2",
-    "FechaOperacion": "2026-12-16",
-    "EstadoMigracion": "NO MIGRADO",
-    "EstadoConexion": "NO APLICA",
-    "EstadoEntrega": "SIN INFORMACION",
-    "LatitudActual": null,
-    "LongitudActual": null,
-    "FuenteCoordenada": "",
-    "DeliveryStatusRaw": "",
-    "MotivoNoEntrega": "",
-    "MotivoCancelacion": ""
   },
   {
     "ShipmentCustom": "3034593460",
@@ -27630,53 +26205,8 @@
     "GreenMileRouteDate": "2026-12-16"
   },
   {
-    "ShipmentCustom": "3034593619",
-    "VehicleKey": "BLJ-907",
-    "Location": "0780-ATE2",
-    "FechaOperacion": "2026-12-16",
-    "EstadoMigracion": "NO MIGRADO",
-    "EstadoConexion": "NO APLICA",
-    "EstadoEntrega": "SIN INFORMACION",
-    "LatitudActual": null,
-    "LongitudActual": null,
-    "FuenteCoordenada": "",
-    "DeliveryStatusRaw": "",
-    "MotivoNoEntrega": "",
-    "MotivoCancelacion": ""
-  },
-  {
-    "ShipmentCustom": "3034593639",
-    "VehicleKey": "BNY-776",
-    "Location": "0780-ATE2",
-    "FechaOperacion": "2026-12-16",
-    "EstadoMigracion": "NO MIGRADO",
-    "EstadoConexion": "NO APLICA",
-    "EstadoEntrega": "SIN INFORMACION",
-    "LatitudActual": null,
-    "LongitudActual": null,
-    "FuenteCoordenada": "",
-    "DeliveryStatusRaw": "",
-    "MotivoNoEntrega": "",
-    "MotivoCancelacion": ""
-  },
-  {
     "ShipmentCustom": "3034593656",
     "VehicleKey": "P3Y-856",
-    "Location": "0780-ATE2",
-    "FechaOperacion": "2026-12-16",
-    "EstadoMigracion": "NO MIGRADO",
-    "EstadoConexion": "NO APLICA",
-    "EstadoEntrega": "SIN INFORMACION",
-    "LatitudActual": null,
-    "LongitudActual": null,
-    "FuenteCoordenada": "",
-    "DeliveryStatusRaw": "",
-    "MotivoNoEntrega": "",
-    "MotivoCancelacion": ""
-  },
-  {
-    "ShipmentCustom": "3034593671",
-    "VehicleKey": "BLJ-907",
     "Location": "0780-ATE2",
     "FechaOperacion": "2026-12-16",
     "EstadoMigracion": "NO MIGRADO",
@@ -27795,21 +26325,6 @@
     "GreenMileRouteDate": "2026-12-16"
   },
   {
-    "ShipmentCustom": "3034593847",
-    "VehicleKey": "CKJ-738",
-    "Location": "0780-ATE2",
-    "FechaOperacion": "2026-12-16",
-    "EstadoMigracion": "NO MIGRADO",
-    "EstadoConexion": "NO APLICA",
-    "EstadoEntrega": "SIN INFORMACION",
-    "LatitudActual": null,
-    "LongitudActual": null,
-    "FuenteCoordenada": "",
-    "DeliveryStatusRaw": "",
-    "MotivoNoEntrega": "",
-    "MotivoCancelacion": ""
-  },
-  {
     "ShipmentCustom": "3034593851",
     "VehicleKey": "CEV-877",
     "Location": "0754-CHANCAY",
@@ -27880,21 +26395,6 @@
     "GreenMileRouteKey": "B4V-736",
     "GreenMileLocation": "0780-ATE2",
     "GreenMileRouteDate": "2026-12-16"
-  },
-  {
-    "ShipmentCustom": "3034593931",
-    "VehicleKey": "CKJ-738",
-    "Location": "0780-ATE2",
-    "FechaOperacion": "2026-12-16",
-    "EstadoMigracion": "NO MIGRADO",
-    "EstadoConexion": "NO APLICA",
-    "EstadoEntrega": "SIN INFORMACION",
-    "LatitudActual": null,
-    "LongitudActual": null,
-    "FuenteCoordenada": "",
-    "DeliveryStatusRaw": "",
-    "MotivoNoEntrega": "",
-    "MotivoCancelacion": ""
   },
   {
     "ShipmentCustom": "3034593940",
@@ -28467,21 +26967,6 @@
     "GreenMileRouteDate": "2026-12-16"
   },
   {
-    "ShipmentCustom": "3034594647",
-    "VehicleKey": "BLJ-907",
-    "Location": "0780-ATE2",
-    "FechaOperacion": "2026-12-16",
-    "EstadoMigracion": "NO MIGRADO",
-    "EstadoConexion": "NO APLICA",
-    "EstadoEntrega": "SIN INFORMACION",
-    "LatitudActual": null,
-    "LongitudActual": null,
-    "FuenteCoordenada": "",
-    "DeliveryStatusRaw": "",
-    "MotivoNoEntrega": "",
-    "MotivoCancelacion": ""
-  },
-  {
     "ShipmentCustom": "3034594662",
     "VehicleKey": "C2H-866",
     "Location": "0780-ATE2",
@@ -28614,11 +27099,11 @@
     "FechaOperacion": "2026-12-16",
     "EstadoMigracion": "MIGRADO",
     "EstadoConexion": "CONECTADO",
-    "EstadoEntrega": "PENDIENTE",
+    "EstadoEntrega": "ENTREGADO",
     "LatitudActual": -12.07303,
     "LongitudActual": -77.00903,
     "FuenteCoordenada": "PARADA",
-    "DeliveryStatusRaw": "PENDING",
+    "DeliveryStatusRaw": "DELIVERED",
     "MotivoNoEntrega": "",
     "MotivoCancelacion": "",
     "GreenMileRouteKey": "AZD-758",
@@ -28678,21 +27163,6 @@
     "GreenMileRouteKey": "AVO-887",
     "GreenMileLocation": "0780-ATE2",
     "GreenMileRouteDate": "2026-12-16"
-  },
-  {
-    "ShipmentCustom": "3034595527",
-    "VehicleKey": "BNY-776",
-    "Location": "0780-ATE2",
-    "FechaOperacion": "2026-12-16",
-    "EstadoMigracion": "NO MIGRADO",
-    "EstadoConexion": "NO APLICA",
-    "EstadoEntrega": "SIN INFORMACION",
-    "LatitudActual": null,
-    "LongitudActual": null,
-    "FuenteCoordenada": "",
-    "DeliveryStatusRaw": "",
-    "MotivoNoEntrega": "",
-    "MotivoCancelacion": ""
   },
   {
     "ShipmentCustom": "3034595545",
@@ -28855,21 +27325,6 @@
     "GreenMileRouteKey": "BPG-854",
     "GreenMileLocation": "0780-ATE2",
     "GreenMileRouteDate": "2026-12-16"
-  },
-  {
-    "ShipmentCustom": "3034595813",
-    "VehicleKey": "CKJ-738",
-    "Location": "0780-ATE2",
-    "FechaOperacion": "2026-12-16",
-    "EstadoMigracion": "NO MIGRADO",
-    "EstadoConexion": "NO APLICA",
-    "EstadoEntrega": "SIN INFORMACION",
-    "LatitudActual": null,
-    "LongitudActual": null,
-    "FuenteCoordenada": "",
-    "DeliveryStatusRaw": "",
-    "MotivoNoEntrega": "",
-    "MotivoCancelacion": ""
   },
   {
     "ShipmentCustom": "3034595823",
@@ -29160,51 +27615,6 @@
     "GreenMileRouteDate": "2026-12-16"
   },
   {
-    "ShipmentCustom": "3034596227",
-    "VehicleKey": "CKJ-738",
-    "Location": "0780-ATE2",
-    "FechaOperacion": "2026-12-16",
-    "EstadoMigracion": "NO MIGRADO",
-    "EstadoConexion": "NO APLICA",
-    "EstadoEntrega": "SIN INFORMACION",
-    "LatitudActual": null,
-    "LongitudActual": null,
-    "FuenteCoordenada": "",
-    "DeliveryStatusRaw": "",
-    "MotivoNoEntrega": "",
-    "MotivoCancelacion": ""
-  },
-  {
-    "ShipmentCustom": "3034596231",
-    "VehicleKey": "CKJ-738",
-    "Location": "0780-ATE2",
-    "FechaOperacion": "2026-12-16",
-    "EstadoMigracion": "NO MIGRADO",
-    "EstadoConexion": "NO APLICA",
-    "EstadoEntrega": "SIN INFORMACION",
-    "LatitudActual": null,
-    "LongitudActual": null,
-    "FuenteCoordenada": "",
-    "DeliveryStatusRaw": "",
-    "MotivoNoEntrega": "",
-    "MotivoCancelacion": ""
-  },
-  {
-    "ShipmentCustom": "3034596280",
-    "VehicleKey": "BLJ-907",
-    "Location": "0780-ATE2",
-    "FechaOperacion": "2026-12-16",
-    "EstadoMigracion": "NO MIGRADO",
-    "EstadoConexion": "NO APLICA",
-    "EstadoEntrega": "SIN INFORMACION",
-    "LatitudActual": null,
-    "LongitudActual": null,
-    "FuenteCoordenada": "",
-    "DeliveryStatusRaw": "",
-    "MotivoNoEntrega": "",
-    "MotivoCancelacion": ""
-  },
-  {
     "ShipmentCustom": "3034596296",
     "VehicleKey": "D1P-751",
     "Location": "0780-ATE2",
@@ -29221,21 +27631,6 @@
     "GreenMileRouteKey": "D1P-751",
     "GreenMileLocation": "0780-ATE2",
     "GreenMileRouteDate": "2026-12-16"
-  },
-  {
-    "ShipmentCustom": "3034596409",
-    "VehicleKey": "BLJ-907",
-    "Location": "0780-ATE2",
-    "FechaOperacion": "2026-12-16",
-    "EstadoMigracion": "NO MIGRADO",
-    "EstadoConexion": "NO APLICA",
-    "EstadoEntrega": "SIN INFORMACION",
-    "LatitudActual": null,
-    "LongitudActual": null,
-    "FuenteCoordenada": "",
-    "DeliveryStatusRaw": "",
-    "MotivoNoEntrega": "",
-    "MotivoCancelacion": ""
   },
   {
     "ShipmentCustom": "3034596412",
@@ -29416,21 +27811,6 @@
     "GreenMileRouteKey": "CML-932",
     "GreenMileLocation": "0780-ATE2",
     "GreenMileRouteDate": "2026-12-16"
-  },
-  {
-    "ShipmentCustom": "3034597845",
-    "VehicleKey": "BLJ-907",
-    "Location": "0780-ATE2",
-    "FechaOperacion": "2026-12-16",
-    "EstadoMigracion": "NO MIGRADO",
-    "EstadoConexion": "NO APLICA",
-    "EstadoEntrega": "SIN INFORMACION",
-    "LatitudActual": null,
-    "LongitudActual": null,
-    "FuenteCoordenada": "",
-    "DeliveryStatusRaw": "",
-    "MotivoNoEntrega": "",
-    "MotivoCancelacion": ""
   },
   {
     "ShipmentCustom": "3034597859",
@@ -30204,21 +28584,6 @@
     "GreenMileRouteDate": "2026-12-16"
   },
   {
-    "ShipmentCustom": "3034599216",
-    "VehicleKey": "BLJ-907",
-    "Location": "0780-ATE2",
-    "FechaOperacion": "2026-12-16",
-    "EstadoMigracion": "NO MIGRADO",
-    "EstadoConexion": "NO APLICA",
-    "EstadoEntrega": "SIN INFORMACION",
-    "LatitudActual": null,
-    "LongitudActual": null,
-    "FuenteCoordenada": "",
-    "DeliveryStatusRaw": "",
-    "MotivoNoEntrega": "",
-    "MotivoCancelacion": ""
-  },
-  {
     "ShipmentCustom": "3034599218",
     "VehicleKey": "CEV-877",
     "Location": "0754-CHANCAY",
@@ -30307,21 +28672,6 @@
     "GreenMileRouteKey": "D1M-791",
     "GreenMileLocation": "0780-ATE2",
     "GreenMileRouteDate": "2026-12-16"
-  },
-  {
-    "ShipmentCustom": "3034599342",
-    "VehicleKey": "CKJ-738",
-    "Location": "0780-ATE2",
-    "FechaOperacion": "2026-12-16",
-    "EstadoMigracion": "NO MIGRADO",
-    "EstadoConexion": "NO APLICA",
-    "EstadoEntrega": "SIN INFORMACION",
-    "LatitudActual": null,
-    "LongitudActual": null,
-    "FuenteCoordenada": "",
-    "DeliveryStatusRaw": "",
-    "MotivoNoEntrega": "",
-    "MotivoCancelacion": ""
   },
   {
     "ShipmentCustom": "3034599343",
@@ -31497,21 +29847,6 @@
     "GreenMileRouteDate": "2026-12-16"
   },
   {
-    "ShipmentCustom": "3034606737",
-    "VehicleKey": "BLJ-907",
-    "Location": "0780-ATE2",
-    "FechaOperacion": "2026-12-16",
-    "EstadoMigracion": "NO MIGRADO",
-    "EstadoConexion": "NO APLICA",
-    "EstadoEntrega": "SIN INFORMACION",
-    "LatitudActual": null,
-    "LongitudActual": null,
-    "FuenteCoordenada": "",
-    "DeliveryStatusRaw": "",
-    "MotivoNoEntrega": "",
-    "MotivoCancelacion": ""
-  },
-  {
     "ShipmentCustom": "3034606746",
     "VehicleKey": "F8X-899",
     "Location": "0780-ATE2",
@@ -31636,21 +29971,6 @@
     "GreenMileRouteKey": "F8X-899",
     "GreenMileLocation": "0780-ATE2",
     "GreenMileRouteDate": "2026-12-16"
-  },
-  {
-    "ShipmentCustom": "3034607327",
-    "VehicleKey": "BLJ-907",
-    "Location": "0780-ATE2",
-    "FechaOperacion": "2026-12-16",
-    "EstadoMigracion": "NO MIGRADO",
-    "EstadoConexion": "NO APLICA",
-    "EstadoEntrega": "SIN INFORMACION",
-    "LatitudActual": null,
-    "LongitudActual": null,
-    "FuenteCoordenada": "",
-    "DeliveryStatusRaw": "",
-    "MotivoNoEntrega": "",
-    "MotivoCancelacion": ""
   },
   {
     "ShipmentCustom": "3034607330",
@@ -32208,21 +30528,6 @@
     "GreenMileRouteDate": "2026-12-16"
   },
   {
-    "ShipmentCustom": "3034609616",
-    "VehicleKey": "CKJ-738",
-    "Location": "0780-ATE2",
-    "FechaOperacion": "2026-12-16",
-    "EstadoMigracion": "NO MIGRADO",
-    "EstadoConexion": "NO APLICA",
-    "EstadoEntrega": "SIN INFORMACION",
-    "LatitudActual": null,
-    "LongitudActual": null,
-    "FuenteCoordenada": "",
-    "DeliveryStatusRaw": "",
-    "MotivoNoEntrega": "",
-    "MotivoCancelacion": ""
-  },
-  {
     "ShipmentCustom": "3034609710",
     "VehicleKey": "B6L-879",
     "Location": "0780-ATE2",
@@ -32275,21 +30580,6 @@
     "GreenMileRouteKey": "AYX-907",
     "GreenMileLocation": "0780-ATE2",
     "GreenMileRouteDate": "2026-12-16"
-  },
-  {
-    "ShipmentCustom": "3034610122",
-    "VehicleKey": "BLJ-907",
-    "Location": "0780-ATE2",
-    "FechaOperacion": "2026-12-16",
-    "EstadoMigracion": "NO MIGRADO",
-    "EstadoConexion": "NO APLICA",
-    "EstadoEntrega": "SIN INFORMACION",
-    "LatitudActual": null,
-    "LongitudActual": null,
-    "FuenteCoordenada": "",
-    "DeliveryStatusRaw": "",
-    "MotivoNoEntrega": "",
-    "MotivoCancelacion": ""
   },
   {
     "ShipmentCustom": "3034610124",
@@ -32713,7 +31003,7 @@
     "LatitudActual": -12.07331,
     "LongitudActual": -77.00894,
     "FuenteCoordenada": "PARADA",
-    "DeliveryStatusRaw": "PENDING",
+    "DeliveryStatusRaw": "IN_PROGRESS",
     "MotivoNoEntrega": "",
     "MotivoCancelacion": "",
     "GreenMileRouteKey": "AZD-758",
@@ -33073,7 +31363,7 @@
     "LatitudActual": -12.66336,
     "LongitudActual": -76.63211,
     "FuenteCoordenada": "PARADA",
-    "DeliveryStatusRaw": "PENDING",
+    "DeliveryStatusRaw": "IN_PROGRESS",
     "MotivoNoEntrega": "",
     "MotivoCancelacion": "",
     "GreenMileRouteKey": "APS-717",
@@ -33097,21 +31387,6 @@
     "GreenMileRouteKey": "CHB-777",
     "GreenMileLocation": "0754-CHANCAY",
     "GreenMileRouteDate": "2026-12-16"
-  },
-  {
-    "ShipmentCustom": "3034612524",
-    "VehicleKey": "BNY-776",
-    "Location": "0780-ATE2",
-    "FechaOperacion": "2026-12-16",
-    "EstadoMigracion": "NO MIGRADO",
-    "EstadoConexion": "NO APLICA",
-    "EstadoEntrega": "SIN INFORMACION",
-    "LatitudActual": null,
-    "LongitudActual": null,
-    "FuenteCoordenada": "",
-    "DeliveryStatusRaw": "",
-    "MotivoNoEntrega": "",
-    "MotivoCancelacion": ""
   },
   {
     "ShipmentCustom": "3034612525",
@@ -34206,21 +32481,6 @@
     "GreenMileRouteDate": "2026-12-16"
   },
   {
-    "ShipmentCustom": "3034615431",
-    "VehicleKey": "BLJ-907",
-    "Location": "0780-ATE2",
-    "FechaOperacion": "2026-12-16",
-    "EstadoMigracion": "NO MIGRADO",
-    "EstadoConexion": "NO APLICA",
-    "EstadoEntrega": "SIN INFORMACION",
-    "LatitudActual": null,
-    "LongitudActual": null,
-    "FuenteCoordenada": "",
-    "DeliveryStatusRaw": "",
-    "MotivoNoEntrega": "",
-    "MotivoCancelacion": ""
-  },
-  {
     "ShipmentCustom": "3034615510",
     "VehicleKey": "BHM-855",
     "Location": "0780-ATE2",
@@ -34365,21 +32625,6 @@
     "GreenMileRouteDate": "2026-12-16"
   },
   {
-    "ShipmentCustom": "3034615731",
-    "VehicleKey": "BNY-776",
-    "Location": "0780-ATE2",
-    "FechaOperacion": "2026-12-16",
-    "EstadoMigracion": "NO MIGRADO",
-    "EstadoConexion": "NO APLICA",
-    "EstadoEntrega": "SIN INFORMACION",
-    "LatitudActual": null,
-    "LongitudActual": null,
-    "FuenteCoordenada": "",
-    "DeliveryStatusRaw": "",
-    "MotivoNoEntrega": "",
-    "MotivoCancelacion": ""
-  },
-  {
     "ShipmentCustom": "3034615733",
     "VehicleKey": "CFO-873",
     "Location": "0780-ATE2",
@@ -34404,11 +32649,11 @@
     "FechaOperacion": "2026-12-16",
     "EstadoMigracion": "MIGRADO",
     "EstadoConexion": "CONECTADO",
-    "EstadoEntrega": "PENDIENTE",
+    "EstadoEntrega": "ENTREGADO",
     "LatitudActual": -12.07303,
     "LongitudActual": -77.00903,
     "FuenteCoordenada": "PARADA",
-    "DeliveryStatusRaw": "PENDING",
+    "DeliveryStatusRaw": "DELIVERED",
     "MotivoNoEntrega": "",
     "MotivoCancelacion": "",
     "GreenMileRouteKey": "AZD-758",
@@ -34557,21 +32802,6 @@
     "GreenMileRouteDate": "2026-12-16"
   },
   {
-    "ShipmentCustom": "3034617117",
-    "VehicleKey": "BNY-776",
-    "Location": "0780-ATE2",
-    "FechaOperacion": "2026-12-16",
-    "EstadoMigracion": "NO MIGRADO",
-    "EstadoConexion": "NO APLICA",
-    "EstadoEntrega": "SIN INFORMACION",
-    "LatitudActual": null,
-    "LongitudActual": null,
-    "FuenteCoordenada": "",
-    "DeliveryStatusRaw": "",
-    "MotivoNoEntrega": "",
-    "MotivoCancelacion": ""
-  },
-  {
     "ShipmentCustom": "3034617118",
     "VehicleKey": "CEX-832",
     "Location": "0780-ATE2",
@@ -34588,36 +32818,6 @@
     "GreenMileRouteKey": "CEX-832",
     "GreenMileLocation": "0780-ATE2",
     "GreenMileRouteDate": "2026-12-16"
-  },
-  {
-    "ShipmentCustom": "3034617119",
-    "VehicleKey": "BNY-776",
-    "Location": "0780-ATE2",
-    "FechaOperacion": "2026-12-16",
-    "EstadoMigracion": "NO MIGRADO",
-    "EstadoConexion": "NO APLICA",
-    "EstadoEntrega": "SIN INFORMACION",
-    "LatitudActual": null,
-    "LongitudActual": null,
-    "FuenteCoordenada": "",
-    "DeliveryStatusRaw": "",
-    "MotivoNoEntrega": "",
-    "MotivoCancelacion": ""
-  },
-  {
-    "ShipmentCustom": "3034617121",
-    "VehicleKey": "BNY-776",
-    "Location": "0780-ATE2",
-    "FechaOperacion": "2026-12-16",
-    "EstadoMigracion": "NO MIGRADO",
-    "EstadoConexion": "NO APLICA",
-    "EstadoEntrega": "SIN INFORMACION",
-    "LatitudActual": null,
-    "LongitudActual": null,
-    "FuenteCoordenada": "",
-    "DeliveryStatusRaw": "",
-    "MotivoNoEntrega": "",
-    "MotivoCancelacion": ""
   },
   {
     "ShipmentCustom": "3034617122",
@@ -34831,21 +33031,6 @@
     "GreenMileRouteKey": "BFY-769",
     "GreenMileLocation": "0780-ATE2",
     "GreenMileRouteDate": "2026-12-16"
-  },
-  {
-    "ShipmentCustom": "3034620111",
-    "VehicleKey": "BLJ-907",
-    "Location": "0780-ATE2",
-    "FechaOperacion": "2026-12-16",
-    "EstadoMigracion": "NO MIGRADO",
-    "EstadoConexion": "NO APLICA",
-    "EstadoEntrega": "SIN INFORMACION",
-    "LatitudActual": null,
-    "LongitudActual": null,
-    "FuenteCoordenada": "",
-    "DeliveryStatusRaw": "",
-    "MotivoNoEntrega": "",
-    "MotivoCancelacion": ""
   },
   {
     "ShipmentCustom": "3034620114",
