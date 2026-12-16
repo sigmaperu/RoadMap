@@ -1,13 +1,13 @@
 {
   "fecha": "16/12/2026",
-  "actualizado": "15/12/2026 21:11",
-  "version": "20261215211158",
-  "total_unidades": 60,
+  "actualizado": "16/12/2026 12:06",
+  "version": "20261216120636",
+  "total_unidades": 57,
   "centros": [
     {
       "centro": "RESUMEN",
       "img_file": "resumen_diario.png",
-      "unidades": 60
+      "unidades": 57
     },
     {
       "centro": "0374-ATE",
@@ -17,7 +17,7 @@
     {
       "centro": "0780-ATE2",
       "img_file": "unidades_0780-ATE2.png",
-      "unidades": 45
+      "unidades": 42
     },
     {
       "centro": "0754-CHANCAY",
