@@ -15,6 +15,8 @@ ARCHIVO_ORIGEN = os.environ.get("ARCHIVO_ORIGEN", os.path.basename(SAP_TXT_PATH)
 OUT_DIR = "reports"
 STATE_PATH = os.path.join(OUT_DIR, "alerta_rechazos_estado.json")
 EXCLUDED_PLATES = {"FRT-001", "RES-CLI"}
+EXCLUDED_DOC_TYPES = {"ZY87"}   # Expendio -> se descarta
+RETURN_DOC_TYPE = "ZY35"        # Devoluciones / Rechazos
 LIMA_TZ = timezone(timedelta(hours=-5))
 
 # Configura aquí los correos por CD (separados por ";")
@@ -204,13 +206,15 @@ def parse_sap_txt(path):
             continue
         parts = line.split("\t")
         cl = get_val(parts, "cl_pedido").upper()
-        if cl not in ("ZY10", "ZY35"):
+        material = clean_num_id(get_val(parts, "material"))
+        # Ignora filas de totales/pie de SAP sin clase válida o sin material
+        if not cl or cl.startswith("*") or not material:
             continue
         records.append({
             "ce": get_val(parts, "ce"),
             "cliente": clean_num_id(get_val(parts, "cliente")),
             "cliente_nom": get_val(parts, "cliente_nom"),
-            "material": clean_num_id(get_val(parts, "material")),
+            "material": material,
             "doc_comer": clean_num_id(get_val(parts, "doc_comer")),
             "fe_entrega": get_val(parts, "fe_entrega"),
             "surtido_kg": to_kg(get_val(parts, "surtido_kg")),
@@ -354,7 +358,7 @@ def build_html_centro(centro, top_clientes, total_clientes_cd, total_rej_cd, fec
 
           <tr>
             <td style="background:#faf9fc; padding:12px 24px; border-top:1px solid #e4e4e7; font-size:11px; color:#71717a; text-align:center;">
-              Cruce automático <b>SAP (ZY10/ZY35) + RoadMap.csv</b> &bull; Corte {hora_corte} hrs &bull; Se adjunta CSV con el detalle de SKUs del Top {len(top_clientes)} clientes de <b>{centro}</b>.
+              Cruce automático <b>SAP (Salidas excl. ZY87 / Devoluciones ZY35) + RoadMap.csv</b> &bull; Corte {hora_corte} hrs &bull; Se adjunta CSV con el detalle de SKUs del Top {len(top_clientes)} clientes de <b>{centro}</b>.
             </td>
           </tr>
         </table>
@@ -373,24 +377,34 @@ def main():
         os.remove(old_file)
 
     pedido_map, sku_desc = load_roadmap(ROADMAP_PATH)
-    sap_rows = parse_sap_txt(SAP_TXT_PATH)
+    sap_rows_raw = parse_sap_txt(SAP_TXT_PATH)
 
-    zy10_total = sum(1 for r in sap_rows if r["cl_pedido"] == "ZY10")
-    zy35_total = sum(1 for r in sap_rows if r["cl_pedido"] == "ZY35")
+    # 0. Descartar expendio (ZY87) y guardar sus facturas para excluir devoluciones asociadas
+    facturas_expendio = {
+        r["factura"]
+        for r in sap_rows_raw
+        if r["cl_pedido"] in EXCLUDED_DOC_TYPES and r["factura"]
+    }
+    zy87_total = sum(1 for r in sap_rows_raw if r["cl_pedido"] in EXCLUDED_DOC_TYPES)
+    sap_rows = [r for r in sap_rows_raw if r["cl_pedido"] not in EXCLUDED_DOC_TYPES]
 
-    # 1. Agrupar ZY10 presentes en RoadMap por (doc_comer, factura, material)
-    zy10_grouped = {}
-    zy10_matched = 0
+    salidas_total = sum(1 for r in sap_rows if r["cl_pedido"] != RETURN_DOC_TYPE)
+    zy35_total = sum(1 for r in sap_rows if r["cl_pedido"] == RETURN_DOC_TYPE)
+    clases_salida = sorted({r["cl_pedido"] for r in sap_rows if r["cl_pedido"] != RETURN_DOC_TYPE})
+
+    # 1. Agrupar salidas a reparto (todo tipo != ZY87 y != ZY35) presentes en RoadMap
+    salidas_grouped = {}
+    salidas_matched = 0
     fecha_op = ""
     for r in sap_rows:
-        if r["cl_pedido"] != "ZY10" or r["doc_comer"] not in pedido_map:
+        if r["cl_pedido"] == RETURN_DOC_TYPE or r["doc_comer"] not in pedido_map:
             continue
-        zy10_matched += 1
+        salidas_matched += 1
         if not fecha_op and r["fe_entrega"]:
             fecha_op = r["fe_entrega"]
         key = (r["doc_comer"], r["factura"], r["material"])
-        if key not in zy10_grouped:
-            zy10_grouped[key] = {
+        if key not in salidas_grouped:
+            salidas_grouped[key] = {
                 "doc_comer": r["doc_comer"],
                 "factura": r["factura"],
                 "material": r["material"],
@@ -399,12 +413,12 @@ def main():
                 "fe_entrega": r["fe_entrega"],
                 "surtido_kg": 0.0,
             }
-        zy10_grouped[key]["surtido_kg"] += r["surtido_kg"]
+        salidas_grouped[key]["surtido_kg"] += r["surtido_kg"]
 
-    # 2. Agrupar ZY35 por (referencia, material)
+    # 2. Agrupar devoluciones ZY35 por (referencia, material), ignorando facturas de expendio (ZY87)
     zy35_grouped = {}
     for r in sap_rows:
-        if r["cl_pedido"] != "ZY35" or not r["referencia"]:
+        if r["cl_pedido"] != RETURN_DOC_TYPE or not r["referencia"] or r["referencia"] in facturas_expendio:
             continue
         kg_rej = abs(r["surtido_kg"])
         key = (r["referencia"], r["material"])
@@ -415,9 +429,9 @@ def main():
         if mot and kg_rej > 0:
             zy35_grouped[key]["motivos"].add(mot)
 
-    # 3. Cruzar ZY10 <-> ZY35 y consolidar 1 fila por (doc_comer, material)
+    # 3. Cruzar Salidas <-> ZY35 y consolidar 1 fila por (doc_comer, material)
     consolidado = {}
-    for (doc_comer, factura, material), item in zy10_grouped.items():
+    for (doc_comer, factura, material), item in salidas_grouped.items():
         rej = zy35_grouped.get((factura, material)) if factura else None
         kg_rej = rej["rechazo_kg"] if rej else 0.0
         motivos = set(rej["motivos"]) if rej else set()
@@ -556,8 +570,9 @@ def main():
         json.dump(state, f, ensure_ascii=False, indent=2)
 
     print(
-        f"OK [{hora_corte} Lima]: RoadMap={len(pedido_map)} pedidos | SAP ZY10={zy10_total} "
-        f"(cruzados={zy10_matched}) | ZY35={zy35_total} | Clientes={len(clientes)} | "
+        f"OK [{hora_corte} Lima]: RoadMap={len(pedido_map)} pedidos | "
+        f"Descartados ZY87={zy87_total} | Salidas={salidas_total} {clases_salida} "
+        f"(cruzados={salidas_matched}) | ZY35={zy35_total} | Clientes={len(clientes)} | "
         f"Centros con rechazo={[a['centro'] for a in alertas]}"
     )
 
