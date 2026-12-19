@@ -1,50 +1,50 @@
 {
   "username": "RoadMap Bot",
-  "content": "🚛 **Resumen Diario y Unidades Planificadas – Región Lima** (`18/12/2026`)\nConsolidado: **62 viajes** • **1,467 clientes** • **97.38 T** • **S/ 2,443,607**\n🔗 [Abrir Dashboard Operativo](https://sigmaperu.github.io/RoadMap/dashboard.html)",
+  "content": "🚛 **Resumen Diario y Unidades Planificadas – Región Lima** (`19/12/2026`)\nConsolidado: **56 viajes** • **1,089 clientes** • **92.42 T** • **S/ 1,713,178**\n🔗 [Abrir Dashboard Operativo](https://sigmaperu.github.io/RoadMap/dashboard.html)",
   "embeds": [
     {
       "title": "📊 Resumen Diario de Distribución – Región Lima",
       "url": "https://sigmaperu.github.io/RoadMap/dashboard.html",
-      "description": "**97.38 T** • **S/ 2,443,607** • **1,467 clientes** (7,714 pedidos) • **62 viajes**",
+      "description": "**92.42 T** • **S/ 1,713,178** • **1,089 clientes** (6,072 pedidos) • **56 viajes**",
       "color": 16292642,
       "image": {
-        "url": "https://sigmaperu.github.io/RoadMap/reports/resumen_diario.png?v=20261218090147"
+        "url": "https://sigmaperu.github.io/RoadMap/reports/resumen_diario.png?v=20261218211216"
       },
       "footer": {
-        "text": "RoadMap Lima • Fecha operativa: 18/12/2026"
+        "text": "RoadMap Lima • Fecha operativa: 19/12/2026"
       }
     },
     {
       "title": "📍 Centro 0374-ATE",
-      "description": "**7 unidades** • **10 clientes** • **32,335.4 kg** • **S/ 994,848**",
+      "description": "**9 unidades** • **14 clientes** • **47,766.9 kg** • **S/ 1,383,902**",
       "color": 2627406,
       "image": {
-        "url": "https://sigmaperu.github.io/RoadMap/reports/unidades_0374-ATE.png?v=20261218090147"
+        "url": "https://sigmaperu.github.io/RoadMap/reports/unidades_0374-ATE.png?v=20261218211216"
       },
       "footer": {
-        "text": "RoadMap Lima • Fecha operativa: 18/12/2026"
+        "text": "RoadMap Lima • Fecha operativa: 19/12/2026"
       }
     },
     {
       "title": "📍 Centro 0780-ATE2",
-      "description": "**49 unidades** • **1,379 clientes** • **54,327.5 kg** • **S/ 1,189,163**",
+      "description": "**42 unidades** • **1,028 clientes** • **33,917.3 kg** • **S/ 59,670**",
       "color": 6953882,
       "image": {
-        "url": "https://sigmaperu.github.io/RoadMap/reports/unidades_0780-ATE2.png?v=20261218090147"
+        "url": "https://sigmaperu.github.io/RoadMap/reports/unidades_0780-ATE2.png?v=20261218211216"
       },
       "footer": {
-        "text": "RoadMap Lima • Fecha operativa: 18/12/2026"
+        "text": "RoadMap Lima • Fecha operativa: 19/12/2026"
       }
     },
     {
       "title": "📍 Centro 0754-CHANCAY",
-      "description": "**6 unidades** • **78 clientes** • **10,715.2 kg** • **S/ 259,596**",
+      "description": "**5 unidades** • **47 clientes** • **10,737.4 kg** • **S/ 269,606**",
       "color": 16292642,
       "image": {
-        "url": "https://sigmaperu.github.io/RoadMap/reports/unidades_0754-CHANCAY.png?v=20261218090147"
+        "url": "https://sigmaperu.github.io/RoadMap/reports/unidades_0754-CHANCAY.png?v=20261218211216"
       },
       "footer": {
-        "text": "RoadMap Lima • Fecha operativa: 18/12/2026"
+        "text": "RoadMap Lima • Fecha operativa: 19/12/2026"
       }
     }
   ]
