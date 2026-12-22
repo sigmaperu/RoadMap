@@ -1,18 +1,18 @@
 {
   "fecha": "22/12/2026",
-  "actualizado": "21/12/2026 21:12",
-  "version": "20261221211212",
-  "total_unidades": 49,
+  "actualizado": "22/12/2026 06:07",
+  "version": "20261222060713",
+  "total_unidades": 57,
   "centros": [
     {
       "centro": "RESUMEN",
       "img_file": "resumen_diario.png",
-      "unidades": 49
+      "unidades": 57
     },
     {
       "centro": "0374-ATE",
       "img_file": "unidades_0374-ATE.png",
-      "unidades": 0
+      "unidades": 8
     },
     {
       "centro": "0780-ATE2",
