@@ -22141,7 +22141,7 @@
     "LatitudActual": -12.11001,
     "LongitudActual": -76.97312,
     "FuenteCoordenada": "PARADA",
-    "DeliveryStatusRaw": "PENDING",
+    "DeliveryStatusRaw": "IN_PROGRESS",
     "MotivoNoEntrega": "",
     "MotivoCancelacion": "",
     "GreenMileRouteKey": "BNY-776",
